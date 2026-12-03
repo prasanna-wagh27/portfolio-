@@ -3,15 +3,19 @@
 Personal site for **Prasanna Wagh**, full-stack engineer (React · Node.js ·
 TypeScript · PostgreSQL).
 
-It is a personal site, kept deliberately plain: a short intro, the work, where
-that work happened, the stack, and how to get in touch. Each of the two main
-projects has a page explaining how the system is put together.
+A short intro, where the work happened, the work itself, how I got here, the
+stack, and how to get in touch. Each of the two main projects has a page
+explaining how the system is put together.
 
 **Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4.**
 
 ## Sections
 
-Masthead, Work, Experience, Toolkit, GitHub, Background, Contact.
+Hero, stack strip, a dark band with the current project in brief, Experience,
+Work, Path, Stack (with the live GitHub line), Contact.
+
+Old anchors (`#toolkit`, `#github`, `#background`) are kept as aliases so
+links shared before the redesign still land on the right section.
 
 Each featured project also has a page at `/work/[slug]`: the problem, what was
 built, the surfaces, the decisions behind it, the outcome, and what was left out
@@ -22,10 +26,10 @@ on purpose.
 Recorded because an earlier version did all of them, and they made the page read
 like an agency landing page rather than like a person:
 
-**No figure display.** There is no strip of large percentages, no stat panel,
-and no per-project results column. The numbers appear once, inside the
-experience bullets, where the surrounding sentence says what they mean. Pulled
-out and set at 44px they read as boasting.
+**No bare figures.** The dark band does show four numbers, because the layout
+calls for it, but each one carries the sentence that says what it measures, and
+every one also appears inside the experience bullet it came from. A number with
+no sentence next to it reads as boasting.
 
 **No slogan headings.** No "the interesting part", no "what I chose, what it
 cost", no "building something complicated? let's talk". Section labels say what
@@ -152,65 +156,53 @@ an invented logo.
 
 ## Design system
 
-Palette and surface values are taken from lightwork.co's own stylesheet rather
-than eyeballed from screenshots:
+The visual language is a white sheet in a rounded frame (22px radius, 1360px
+max) on a warm grey ground, with a grid-paper hero that fades to white, a dark
+band with a dot pattern, and hairline-ruled rows throughout.
 
-| Token | Value |
-| --- | --- |
-| `--color-brand` | `#1aa0e6` |
-| `--color-tint` | `#e7f6fe` |
-| Signature gradient | `linear-gradient(191deg,#62e9ff,#1aa0e6 53.5%,#886be0)` |
-| Section wash | `linear-gradient(180deg,#fff,#e7f6fe 13%,#e7f6fe 84%,#fff)` |
+| Token | Value | Use |
+| --- | --- | --- |
+| ground | `#efefed` | page behind the frame |
+| ink | `#0d0d0d` | text, dark buttons, the band |
+| body | `#444444` | paragraphs (9.7:1) |
+| muted | `#6f6f6f` | secondary text (5.0:1) |
+| dim | `#a3a3a3` | the light half of headings, big numerals, decoration only |
+| line / line-2 | `#e7e7e5` / `#d6d6d3` | rules and borders |
+| soft | `#f6f6f4` | "the hard part" boxes, notes, dotted thumbnails |
+| accent | `#ff2e7e` | the live marker, focus ring, progress bar. Never body text |
 
-**Colour balance.** The homepage is white throughout. The one dark band left on
-the site carries the decision log on a case study, where the change in register
-earns its place. Pale blue is a tint on a couple of case study bands and nothing
-more.
+**Type.** Inter Tight for everything, JetBrains Mono for labels set in small
+tracked capitals. Both are self-hosted from `@fontsource-variable/*`, so there
+is no Google Fonts request. Display headings are weight 400 at -0.05em, with
+the second half of each heading in weight 300 and the dim grey.
 
-`#1aa0e6` on white is 2.9:1, so text uses derived blues: `#1290db` for display
-accents and units (3.4:1), `#0077c2` for links (4.7:1).
+**Recurring pieces.** All are plain CSS classes in `app/globals.css`:
 
-**Type is a scale, not a set of guesses.** Nine steps, defined once in
-`@theme`, each binding its own line height and tracking:
+- `.sel`, a word wrapped in a design-tool selection box with four handles, used
+  once, on the name.
+- `.feat`, a two-column row: big dim numeral, mono label, title, pills, a
+  key/value `.specs` list and a `.catch` box on the left, a `.steps` list
+  numbered 01, 02, 03 on the right.
+- `.card` with a dotted `.thumb`, used for the Path section.
+- `.figure`, the dotted frame the system diagrams sit in.
+- `.reach`, the contact row with a monogram, a line of copy and two buttons.
 
-| token | size | line height | tracking |
-| --- | --- | --- | --- |
-| `label` | 11px | 1 | +0.18em |
-| `meta` | 12.5px | 1.45 | 0 |
-| `fine` | 13.5px | 1.5 | -0.004em |
-| `note` | 15px | 1.55 | -0.01em |
-| `prose` | 16.5px | 1.68 | -0.014em |
-| `lead` | 18.5px | 1.5 | -0.02em |
-| `h3` | clamp(21, 2.4vw, 26) | 1.2 | -0.026em |
-| `h2` | clamp(26, 3.2vw, 34) | 1.12 | -0.03em |
-| `display` | clamp(40, 6.6vw, 72) | 0.94 | -0.042em |
+**The hero drawing** (`components/HeroArt.tsx`) is the tour marketplace's
+request path drawn as a dot matrix: four portals, one API, three stores, a
+worker. It is generated on a 6px grid rather than drawn by hand. A few pink
+cells walk down the connectors; they switch off under reduced motion.
 
-Tracking is bound to the size because the right tracking for 11px is not the
-right tracking for 72px: display sizes need pulling in, small sizes need letting
-out. Binding them together means a component cannot pick a size and forget the
-tracking. Headings use the named `.t-h2` / `.t-h3` / `.t-name` classes and are
-never hand-sized at the call site.
+**Copy.** First person, plain, specific. Each role opens with one paragraph of
+context (what the company does, where I sat), then a numbered list of what I
+did, with the figure in bold inside the sentence that explains it.
 
-This replaced fourteen ad hoc sizes, including 11.5px, 12.5px, 13.5px, 14.5px
-and 15.5px, chosen per component. That is what made the page feel unresolved
-even when each individual screen looked fine.
+**Motion.** A 12px rise on scroll, a pulsing live dot, the pink packets in the
+hero, and a two pixel progress bar. All of it stops under
+`prefers-reduced-motion: reduce`.
 
-**Spacing is a 4/8 grid.** Everything vertical comes from
-{4 8 12 16 24 32 48 64 80 96}px. Nothing uses 5, 7, 9 or 14. Sections are
-`py-16 sm:py-20` without exception.
-
-**One layout primitive.** `components/Rail.tsx` is the label rail plus content
-grid that every section on the site is built from, including the case studies
-and the dark decision band. It was copy-pasted in four places before, which
-meant it could not be improved in one. The label sits 5px down so its cap top
-lines up with the first line of body copy beside it.
-
-**Motion.** Entrance is a blur-and-rise staggered by a `--d` custom property;
-the masthead runs it on load, everything else on an IntersectionObserver. A two
-pixel progress bar in the signature gradient tracks reading position. All of it
-collapses under `prefers-reduced-motion: reduce`. No WebGL, no cursor effects,
-no scroll-jacking, the design is meant to read as restraint, not as a demo of
-what CSS can do.
+The Tailwind token names from the previous design (`ink`, `body`, `muted`,
+`faint`, `line`, `brand`, `tint`) are kept and remapped to this palette, so the
+roadmap board and command menu follow it without being rewritten.
 
 ## Other decisions worth recording
 
@@ -237,15 +229,15 @@ sections and chip rows that wrap instead of squeezing.
 
 ```
 app/
-  layout.tsx           metadata, JSON-LD Person schema, Geist fonts
+  layout.tsx           metadata, JSON-LD Person schema, the frame
   page.tsx             homepage composition
   work/[slug]/page.tsx case studies (SSG from lib/work.ts)
   roadmap/page.tsx     private prep tracker, noindex
-  globals.css          design tokens + utilities
+  globals.css          tokens, page components, utilities
 components/
-  Nav  Masthead  Work  Experience  Toolkit
-  Contributions  Background  Contact  Footer
-  ProjectVisual  Diagram  Rail  Section  MetaLine  TechIcon
+  Nav  Masthead  HeroArt  Experience  Work  Path
+  Toolkit  Contributions  Contact  Footer
+  ProjectVisual  Diagram  TechIcon  Rich
   RoadmapBoard                          (client, localStorage)
   Reveal  ScrollProgress  CommandMenu     (client components, with Nav)
 lib/
@@ -258,9 +250,9 @@ public/
   work/           project screenshots (optional, see above)
 ```
 
-Everything is a React Server Component except `Nav`, `Reveal`, `ScrollProgress`
-and `CommandMenu`, so the client bundle stays small. Fonts are self-hosted
-through the `geist` package, no Google Fonts request. No analytics, no tracking.
+Everything is a React Server Component except `Nav`, `Reveal`, `ScrollProgress`,
+`CommandMenu` and `RoadmapBoard`, so the client bundle stays small. No
+analytics, no tracking.
 
 ## Local development
 
@@ -278,5 +270,5 @@ the canonical URL (`SITE` in `app/layout.tsx`) once the domain is attached.
 
 ## Licence
 
-Geist and Geist Mono are © Vercel, under the SIL Open Font License 1.1.
+Inter Tight and JetBrains Mono are under the SIL Open Font License 1.1.
 Code is free to borrow; the written content and résumé are not.

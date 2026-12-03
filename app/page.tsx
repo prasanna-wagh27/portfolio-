@@ -1,11 +1,11 @@
 import Nav from "@/components/Nav";
 import ScrollProgress from "@/components/ScrollProgress";
 import Masthead from "@/components/Masthead";
-import Work from "@/components/Work";
 import Experience from "@/components/Experience";
+import Work from "@/components/Work";
+import Path from "@/components/Path";
 import Toolkit from "@/components/Toolkit";
 import Contributions from "@/components/Contributions";
-import Background from "@/components/Background";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
@@ -13,8 +13,8 @@ export default function Page() {
   return (
     <>
       <a
-        href="#work"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-5 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-2.5 focus:text-note focus:font-medium focus:text-white"
+        href="#experience"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-5 focus:z-[100] focus:rounded-lg focus:bg-ink focus:px-5 focus:py-2.5 focus:text-note focus:font-medium focus:text-white"
       >
         Skip to content
       </a>
@@ -22,11 +22,12 @@ export default function Page() {
       <Nav />
       <main>
         <Masthead />
-        <Work />
         <Experience />
-        <Toolkit />
-        <Contributions />
-        <Background />
+        <Work />
+        <Path />
+        <Toolkit>
+          <Contributions />
+        </Toolkit>
         <Contact />
       </main>
       <Footer />

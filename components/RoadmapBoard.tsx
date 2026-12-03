@@ -406,7 +406,7 @@ export default function RoadmapBoard() {
           reachable from anywhere in a 354 item list. On a phone only progress,
           search and the jump menu stay pinned; the switches sit below it, where
           they do not cost a third of the screen. */}
-      <div className="sticky top-16 z-30 border-y border-line bg-white/92 backdrop-blur-xl">
+      <div className="sticky top-[60px] min-[701px]:top-[72px] z-30 border-y border-line bg-white/92 backdrop-blur-xl">
         <div className="mx-auto max-w-5xl px-6 py-3 sm:px-10">
           <div className="flex items-center gap-4">
             {/* The switch sits against the count, because it is the thing that
@@ -503,7 +503,7 @@ export default function RoadmapBoard() {
         <div className="lg:grid lg:grid-cols-[200px_1fr] lg:gap-12">
           {/* phase index, fixed for the whole page rather than per section */}
           <nav aria-label="Phases" className="hidden lg:block">
-            <ul className="sticky top-[168px] py-16">
+            <ul className="sticky top-[176px] py-16">
               {ALL_PHASES.map((p) => {
                 const c = phaseCount(p);
                 return (
@@ -625,7 +625,7 @@ export default function RoadmapBoard() {
             {phases.map(({ p, rows }) => {
               const c = phaseCount(p);
               return (
-                <section key={p.id} id={p.id} className="scroll-mt-[168px] border-t border-line py-16">
+                <section key={p.id} id={p.id} className="scroll-mt-[176px] border-t border-line py-16">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
                     <h2 className="t-label flex items-center gap-3 text-muted">
                       <span className="h-[5px] w-[5px] flex-none rounded-full bg-brand" />

@@ -24,23 +24,28 @@ export default function RoadmapPage() {
       <Nav home={false} />
 
       <main>
-        <header id="top" className="wash-top">
-          <div className="mx-auto max-w-5xl px-6 pb-16 pt-12 sm:px-10 sm:pb-20 sm:pt-16">
-            <Link href="/" className="link-quiet inline-flex items-center gap-2 text-fine text-muted">
-              <span aria-hidden="true">←</span> Back to the site
+        <section className="hero single">
+          <div>
+            <Link href="/" className="chip rise">
+              ← Back to the site
             </Link>
 
-            <h1 className="rise t-name mt-8 max-w-[14ch] text-ink">Interview roadmap</h1>
+            <p className="mono eyebrow rise mt-8">
+              <i />
+              private / not indexed
+            </p>
 
-            <p className="rise mt-8 max-w-[62ch] text-prose text-body" style={{ "--d": "60ms" } as React.CSSProperties}>
+            <h1 className="display sm rise max-w-[14ch]" style={{ "--d": "40ms" } as React.CSSProperties}>
+              Interview roadmap
+            </h1>
+
+            <p className="lede rise" style={{ "--d": "80ms" } as React.CSSProperties}>
               {GOAL}
             </p>
           </div>
-        </header>
+        </section>
 
-        <div className="-mt-8">
-          <RoadmapBoard />
-        </div>
+        <RoadmapBoard />
       </main>
 
       <Footer roadmap={false} />
