@@ -1,6 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 
 const SITE = "https://prasannawagh.dev";
@@ -9,7 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: "Prasanna Wagh · Full-Stack Engineer",
   description:
-    "Full-stack engineer who owns the whole slice: schema and API design through to interface, pipeline and deploy. Currently leading a tour booking marketplace running across Spain and Europe.",
+    "Full-stack engineer in Pune. I lead the build of a tour booking marketplace live across Spain and Europe, and work on the whole slice: schema, API, interface and deploy.",
   keywords: [
     "Full Stack Developer",
     "React",
@@ -25,21 +23,21 @@ export const metadata: Metadata = {
     url: SITE,
     title: "Prasanna Wagh · Full-Stack Engineer",
     description:
-      "Production software from database schema to deploy. Four role portals on one backend, live across Spain and Europe. Case studies with the decisions and the measurements.",
+      "Four role portals on one backend, live across Spain and Europe. Case studies with the decisions and the measurements behind each number.",
     siteName: "Prasanna Wagh",
   },
   twitter: {
     card: "summary_large_image",
     title: "Prasanna Wagh · Full-Stack Engineer",
     description:
-      "Full-stack engineer who owns the whole slice. Case studies with the architecture, the trade-offs and the measurements behind each number.",
+      "Full-stack engineer who works on the whole slice. Case studies with the architecture, the trade-offs and the measurements.",
   },
   alternates: { canonical: SITE },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1aa0e6",
+  themeColor: "#efefed",
   width: "device-width",
   initialScale: 1,
 };
@@ -79,13 +77,15 @@ const personSchema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en">
       <body className="font-sans antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
-        {children}
+        <div className="frame" id="top">
+          {children}
+        </div>
       </body>
     </html>
   );

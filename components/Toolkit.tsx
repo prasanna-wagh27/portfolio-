@@ -1,10 +1,10 @@
+import type { ReactNode } from "react";
+
 import Reveal from "./Reveal";
-import Section from "./Section";
 
 /**
- * Text, not a wall of logos. A grid of brand marks says "I have installed
- * things"; the sentence a hiring manager needs is which parts of a system this
- * person can hold, and that fits in four lines.
+ * Text, not a wall of logos. Grouped by where each tool sits in a system,
+ * because that is the question a reader is actually asking.
  */
 const GROUPS: { title: string; items: string[] }[] = [
   {
@@ -29,19 +29,33 @@ const GROUPS: { title: string; items: string[] }[] = [
   },
 ];
 
-export default function Toolkit() {
+export default function Toolkit({ children }: { children?: ReactNode }) {
   return (
-    <Section id="toolkit" label="Toolkit">
-      <dl className="border-t border-line">
-        {GROUPS.map((g, i) => (
-          <Reveal key={g.title} delay={i * 50}>
-            <div className="grid gap-x-12 gap-y-2 border-b border-line py-6 sm:grid-cols-[200px_1fr]">
-              <dt className="t-label pt-1 text-faint">{g.title}</dt>
-              <dd className="text-note text-body">{g.items.join(" · ")}</dd>
+    <section id="stack" className="sec">
+      {/* old anchors, kept so links shared before the redesign still land here */}
+      <span id="toolkit" aria-hidden="true" />
+      <span id="github" aria-hidden="true" />
+      <Reveal>
+        <div className="sec-h">
+          <h2>
+            Stack <span>in full</span>
+          </h2>
+          <p>What I reach for, grouped by where it sits in the system.</p>
+        </div>
+      </Reveal>
+
+      <Reveal>
+        <dl className="specs wide">
+          {GROUPS.map((g) => (
+            <div key={g.title}>
+              <dt>{g.title}</dt>
+              <dd>{g.items.join(", ")}</dd>
             </div>
-          </Reveal>
-        ))}
-      </dl>
-    </Section>
+          ))}
+        </dl>
+      </Reveal>
+
+      {children}
+    </section>
   );
 }

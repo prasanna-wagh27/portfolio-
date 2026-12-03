@@ -11,7 +11,7 @@ import type { Project } from "@/lib/work";
 export default function ProjectVisual({ project }: { project: Project }) {
   if (project.shot) {
     return (
-      <figure className="visual overflow-hidden rounded-2xl">
+      <figure className="figure">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={project.shot}
@@ -25,9 +25,5 @@ export default function ProjectVisual({ project }: { project: Project }) {
 
   if (!hasDiagram(project.slug)) return null;
 
-  return (
-    <div className="visual overflow-hidden rounded-2xl">
-      <Diagram slug={project.slug} />
-    </div>
-  );
+  return <Diagram slug={project.slug} />;
 }

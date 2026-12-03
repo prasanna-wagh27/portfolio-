@@ -1,5 +1,4 @@
 import Reveal from "./Reveal";
-import Section from "./Section";
 
 /**
  * One line and a small strip. A commit count cannot say whether the work was a
@@ -11,13 +10,7 @@ const USER = "prasanna-wagh27";
 type Day = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 };
 type Payload = { total: Record<string, number>; contributions: Day[] };
 
-const LEVEL = [
-  "bg-[#eaf0f4]",
-  "bg-[rgba(26,160,230,0.28)]",
-  "bg-[rgba(26,160,230,0.5)]",
-  "bg-[rgba(26,160,230,0.75)]",
-  "bg-brand",
-];
+const LEVEL = ["bg-[#e7e7e5]", "bg-[#c4c4c0]", "bg-[#8a8a8a]", "bg-[#4a4a4a]", "bg-ink"];
 
 async function getContributions(): Promise<Payload | null> {
   try {
@@ -54,26 +47,18 @@ export default async function Contributions() {
   const total = data.total.lastYear ?? Object.values(data.total)[0] ?? 0;
 
   return (
-    <Section id="github" label="GitHub">
-      <Reveal>
-        <p className="max-w-[58ch] text-note text-body">
-          <span className="font-medium text-ink">{total.toLocaleString("en")} contributions</span>{" "}
-          in the last year, pulled live from{" "}
-          <a
-            href={`https://github.com/${USER}`}
-            target="_blank"
-            rel="noopener"
-            className="link font-medium text-link"
-          >
+    <Reveal>
+      <div className="note-box">
+        <p className="m-0">
+          <b>{total.toLocaleString("en")} contributions</b> in the last year, pulled live from{" "}
+          <a href={`https://github.com/${USER}`} target="_blank" rel="noopener" className="link font-medium text-ink">
             github.com/{USER}
           </a>
-          . Most of my work is in client repositories, so this only shows part of it.
+          . Most of my work is in client repositories, so this shows only part of it.
         </p>
-      </Reveal>
 
-      <Reveal delay={70}>
         <div
-          className="mt-8 overflow-hidden [mask-image:linear-gradient(90deg,#000_0%,#000_88%,transparent_100%)]"
+          className="mt-4 overflow-hidden [mask-image:linear-gradient(90deg,#000_0%,#000_88%,transparent_100%)]"
           aria-hidden="true"
         >
           <div className="flex gap-[2px]">
@@ -92,7 +77,7 @@ export default async function Contributions() {
             ))}
           </div>
         </div>
-      </Reveal>
-    </Section>
+      </div>
+    </Reveal>
   );
 }

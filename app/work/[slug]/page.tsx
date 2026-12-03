@@ -4,9 +4,7 @@ import { notFound } from "next/navigation";
 
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
-import MetaLine from "@/components/MetaLine";
 import ProjectVisual from "@/components/ProjectVisual";
-import Rail from "@/components/Rail";
 import Reveal from "@/components/Reveal";
 import ScrollProgress from "@/components/ScrollProgress";
 import TechIcon from "@/components/TechIcon";
@@ -38,23 +36,16 @@ function lower(items: string[]): string[] {
   return items.map((i) => (/^[A-Z][A-Z/]/.test(i) ? i : i[0].toLowerCase() + i.slice(1)));
 }
 
-/** Section frame for the case study, on the same rail as every other section. */
-function Block({
-  label,
-  children,
-  soft = false,
-}: {
-  label: string;
-  children: React.ReactNode;
-  soft?: boolean;
-}) {
+function Head({ title, dim, note }: { title: string; dim?: string; note?: string }) {
   return (
-    <section className={soft ? "wash-section" : "bg-white"}>
-      <div className="mx-auto max-w-5xl px-6 sm:px-10">
-        {soft ? null : <hr className="rule" />}
-        <Rail label={label}>{children}</Rail>
+    <Reveal>
+      <div className="sec-h">
+        <h2>
+          {title} {dim ? <span>{dim}</span> : null}
+        </h2>
+        {note ? <p>{note}</p> : null}
       </div>
-    </section>
+    </Reveal>
   );
 }
 
@@ -79,212 +70,188 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
       <Nav home={false} />
 
       <main>
-        <header id="top" className="wash-top">
-          <div className="mx-auto max-w-5xl px-6 pb-12 pt-12 sm:px-10 sm:pb-20 sm:pt-16">
-            <Link
-              href="/#work"
-              className="link-quiet inline-flex items-center gap-2 text-note text-muted"
-            >
-              <span aria-hidden="true">←</span> All work
+        <section className="hero single">
+          <div>
+            <Link href="/#work" className="chip rise">
+              ← All work
             </Link>
 
-            <div className="rise mt-8">
-              <p className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                <span className="t-meta text-faint">{project.n}</span>
+            <p className="mono eyebrow rise mt-8">
+              <i />
+              case study {project.n} / {project.period}
+            </p>
+
+            <h1 className="display sm rise max-w-[16ch]" style={{ "--d": "40ms" } as React.CSSProperties}>
+              {project.name}
+              <span className="dim tagline">{project.tagline}</span>
+            </h1>
+
+            <div className="rise max-w-[760px]" style={{ "--d": "80ms" } as React.CSSProperties}>
+              <div className="pills">
                 {project.liveNote ? (
-                  <span className="inline-flex items-center gap-2 text-meta font-medium text-pos">
-                    <span className="relative flex h-1.5 w-1.5">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-pos opacity-70" />
-                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-pos" />
-                    </span>
+                  <span className="pill p-dark">
+                    <span className="live pos" aria-hidden="true" />
                     {project.liveNote}
                   </span>
                 ) : null}
-              </p>
-
-              <h1 className="t-name mt-4 max-w-[18ch] text-ink">
-                {project.name}
-              </h1>
-
-              <p className="mt-6 max-w-[52ch] font-medium text-ink-2">
-                {project.tagline}
-              </p>
-
-              <MetaLine
-                className="mt-6 text-note text-muted"
-                items={[
-                  project.role,
-                  <span key="when" className="t-meta">{project.period}</span>,
-                  project.access,
-                ]}
-              />
-            </div>
-          </div>
-        </header>
-
-        <section className="bg-white">
-          <div className="mx-auto max-w-5xl px-6 sm:px-10">
-            <Reveal>
-              <div className="-mt-6">
-                <ProjectVisual project={project} />
+                <span className="pill p-dim">{project.access}</span>
               </div>
-            </Reveal>
+
+              <dl className="specs">
+                <div>
+                  <dt>Role</dt>
+                  <dd>{project.role}</dd>
+                </div>
+                <div>
+                  <dt>When</dt>
+                  <dd>{project.period}</dd>
+                </div>
+                <div>
+                  <dt>Built with</dt>
+                  <dd>
+                    <ul className="flex flex-wrap gap-x-4 gap-y-1.5">
+                      {project.stack.map((t) => (
+                        <li key={t.label} className="inline-flex items-center gap-1.5">
+                          <TechIcon slug={t.slug} className="h-3.5 w-3.5" />
+                          {t.label}
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </section>
 
-        <Block label="The problem">
+        <div className="px-[18px] min-[701px]:px-[44px]">
           <Reveal>
-            <div className="space-y-6">
+            <ProjectVisual project={project} />
+          </Reveal>
+        </div>
+
+        <section className="sec">
+          <Head title="The problem" />
+          <Reveal>
+            <div className="max-w-[70ch] space-y-4 text-[16px] leading-[1.65] text-body">
               {study.problem.map((p) => (
-                <p key={p.slice(0, 24)} className="max-w-[70ch] text-prose text-body">
-                  {p}
-                </p>
+                <p key={p.slice(0, 24)}>{p}</p>
               ))}
             </div>
           </Reveal>
-        </Block>
+        </section>
 
-        <Block label="My part" soft>
+        <section className="sec">
+          <Head title="My part" dim="and what I owned" />
           <Reveal>
-            <p className="max-w-[66ch] text-prose text-body">
-              {study.responsibility}
-            </p>
-            <p className="mt-6 max-w-[66ch] text-prose text-body">
-              The parts I was responsible for: {lower(project.owned).join(", ")}.
-            </p>
+            <div className="max-w-[70ch] space-y-4 text-[16px] leading-[1.65] text-body">
+              <p>{study.responsibility}</p>
+              <p>The parts I was responsible for: {lower(project.owned).join(", ")}.</p>
+            </div>
           </Reveal>
-          <Reveal delay={80}>
-            <h2 className="t-label mt-8 text-faint">Built with</h2>
-            <ul className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
-              {project.stack.map((t) => (
-                <li key={t.label} className="inline-flex items-center gap-2 text-fine text-body">
-                  <TechIcon slug={t.slug} className="h-4 w-4" />
-                  {t.label}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </Block>
+        </section>
 
         {study.surfaces ? (
-          <Block label="The surfaces">
-            <Reveal>
-              <p className="max-w-[64ch] text-prose text-body">{project.hardPart}</p>
-            </Reveal>
-            <ul className="mt-12 grid gap-x-12 gap-y-8 sm:grid-cols-2">
+          <section className="sec">
+            <Head title="The surfaces" dim="one backend" note={project.hardPart} />
+            <div className="grid2">
               {study.surfaces.map((s, i) => (
-                <Reveal key={s.name} delay={i * 50}>
-                  <li className="border-t border-line pt-6">
-                    <h3 className="t-h3 text-lead text-ink">{s.name}</h3>
-                    <p className="mt-3 text-note text-body">{s.body}</p>
-                  </li>
+                <Reveal key={s.name} delay={i * 50} className="h-full">
+                  <article className="card">
+                    <div className="cb">
+                      <span className="mono mb-2 block">{String(i + 1).padStart(2, "0")}</span>
+                      <h3>{s.name}</h3>
+                      <p className="bl">{s.body}</p>
+                    </div>
+                  </article>
                 </Reveal>
               ))}
-            </ul>
-          </Block>
+            </div>
+          </section>
         ) : null}
 
-        <section id="decisions" className="wash-dark scroll-mt-20">
-          <div className="mx-auto max-w-5xl px-6 sm:px-10">
-            <Rail label="Decisions" tone="dark">
-              <div>
-                <Reveal>
-                  <h2 className="t-h2 max-w-[24ch] text-white">
-                    A few decisions worth explaining.
-                  </h2>
-                </Reveal>
+        <section id="decisions" className="band mt-20 scroll-mt-[72px]">
+          <div className="band-in">
+            <Reveal>
+              <h2>
+                Decisions <span>worth explaining.</span>
+              </h2>
+            </Reveal>
 
-                <ol className="mt-12">
-                  {study.decisions.map((d, i) => (
-                    <Reveal key={d.title} delay={i * 60}>
-                      <li className={i > 0 ? "mt-12 pt-12" : ""}>
-                        {i > 0 ? <hr className="rule-dark mb-12 -mt-12" /> : null}
-                        <div className="flex items-baseline gap-4">
-                          <span className="t-meta flex-none text-[#5c7a8c]">
-                            {String(i + 1).padStart(2, "0")}
-                          </span>
-                          <h3 className="t-h3 max-w-[34ch] text-white">
-                            {d.title}
-                          </h3>
+            <div>
+              {study.decisions.map((d, i) => (
+                <Reveal key={d.title}>
+                  <article className="grid gap-x-10 gap-y-4 border-t border-white/25 py-8 lg:grid-cols-[1fr_1.4fr]">
+                    <div>
+                      <span className="block text-[44px] font-light leading-none tracking-[-0.05em] text-[#5c5c5c]">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="mt-3 max-w-[26ch] text-[24px] font-medium leading-[1.15] tracking-[-0.035em]">
+                        {d.title}
+                      </h3>
+                    </div>
+                    <dl className="specs dark">
+                      {DECISION_ROWS.map((row) => (
+                        <div key={row.key}>
+                          <dt>{row.label}</dt>
+                          <dd>{d[row.key]}</dd>
                         </div>
-
-                        <dl className="mt-6 sm:pl-[38px]">
-                          {DECISION_ROWS.map((row) => (
-                            <div
-                              key={row.key}
-                              className="grid gap-x-6 gap-y-1 border-t border-[rgba(92,201,246,0.16)] py-4 sm:grid-cols-[92px_1fr]"
-                            >
-                              <dt className="t-label pt-1 text-[#5c7a8c]">{row.label}</dt>
-                              <dd className="max-w-[64ch] text-note text-[#a8c0cf]">
-                                {d[row.key]}
-                              </dd>
-                            </div>
-                          ))}
-                        </dl>
-                      </li>
-                    </Reveal>
-                  ))}
-                </ol>
-              </div>
-            </Rail>
+                      ))}
+                    </dl>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </section>
 
-        <Block label="Outcome">
-          <ul className="space-y-4">
-            {study.outcome.map((o, i) => (
-              <Reveal key={o} delay={i * 50}>
-                <li className="relative max-w-[70ch] pl-6 text-prose text-body">
-                  <span className="absolute left-0 top-[12px] h-px w-3 grad-hairline" />
-                  {o}
-                </li>
-              </Reveal>
-            ))}
-          </ul>
-
-        </Block>
+        <section className="sec">
+          <Head title="Outcome" />
+          <Reveal>
+            <ol className="steps max-w-[72ch]">
+              {study.outcome.map((o) => (
+                <li key={o}>{o}</li>
+              ))}
+            </ol>
+          </Reveal>
+        </section>
 
         {study.notBuilt ? (
-          <Block label="Not built" soft>
+          <section className="sec">
+            <Head title="Not built" dim="on purpose" note="Things I considered and left out." />
             <Reveal>
-              <p className="max-w-[60ch] text-prose text-body">
-                Things I considered and left out on purpose.
-              </p>
+              <ol className="steps max-w-[72ch]">
+                {study.notBuilt.map((n) => (
+                  <li key={n}>{n}</li>
+                ))}
+              </ol>
             </Reveal>
-            <ul className="mt-8 space-y-6">
-              {study.notBuilt.map((n, i) => (
-                <Reveal key={n} delay={i * 50}>
-                  <li className="relative max-w-[68ch] pl-6 text-note text-body">
-                    <span className="absolute left-0 top-[12px] h-px w-3 grad-hairline" />
-                    {n}
-                  </li>
-                </Reveal>
-              ))}
-            </ul>
-          </Block>
+          </section>
         ) : null}
 
-        <section className="bg-white">
-          <div className="mx-auto max-w-5xl px-6 sm:px-10">
-            <hr className="rule" />
-            <div className="flex flex-col gap-8 py-16 sm:flex-row sm:items-end sm:justify-between sm:py-20">
-              <div>
-                <p className="t-label text-faint">Next</p>
-                {others.map((o) => (
-                  <Link
-                    key={o.slug}
-                    href={`/work/${o.slug}`}
-                    className="t-h3 link mt-3 block max-w-[16ch] text-ink"
-                  >
-                    {o.name}
-                  </Link>
+        <section className="sec">
+          <div className="reach">
+            <span className="av" aria-hidden="true">
+              PW
+            </span>
+            <div>
+              <b>Next</b>
+              <p>
+                {others.length ? "Read " : ""}
+                {others.map((o, i) => (
+                  <span key={o.slug}>
+                    {i > 0 ? (i === others.length - 1 ? " and " : ", ") : null}
+                    <Link href={`/work/${o.slug}`} className="link font-medium text-ink">
+                      {o.name}
+                    </Link>
+                  </span>
                 ))}
-              </div>
-              <a
-                href="mailto:prasannawagh146@gmail.com"
-                className="link flex-none self-start text-note font-medium text-link sm:self-auto"
-              >
-                prasannawagh146@gmail.com
+                {others.length ? ", or s" : "S"}end me the job description and I will reply the same day.
+              </p>
+            </div>
+            <div className="ctas">
+              <a className="btn dark" href="mailto:prasannawagh146@gmail.com">
+                Email me
               </a>
             </div>
           </div>

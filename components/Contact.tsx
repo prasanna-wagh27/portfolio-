@@ -1,43 +1,55 @@
-import Rail from "./Rail";
 import Reveal from "./Reveal";
 
 export default function Contact() {
   return (
-    <section id="contact" className="scroll-mt-20 bg-white">
-      <div className="mx-auto max-w-5xl px-6 sm:px-10">
-        <hr className="rule" />
-        <Rail label="Contact">
-          <div>
-            <Reveal>
-              <p className="max-w-[54ch] text-prose text-body">
-                If you are hiring, send me the job description and I will tell you honestly whether
-                I am a fit. I reply the same day.
-              </p>
-            </Reveal>
+    <section id="contact" className="sec">
+      <Reveal>
+        <div className="sec-h">
+          <h2>
+            Hiring? <span>Send me the brief.</span>
+          </h2>
+          <p>I reply the same day, and I will tell you honestly whether I am a fit.</p>
+        </div>
+      </Reveal>
 
-            <Reveal delay={60}>
-              <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <a
-                  href="mailto:prasannawagh146@gmail.com"
-                  className="link text-prose font-medium text-link"
-                >
-                  prasannawagh146@gmail.com
-                </a>
-                <a href="tel:+917798701635" className="link-quiet text-note text-body">
-                  +91 77987 01635
-                </a>
-                <a
-                  href="/Prasanna-Wagh-Fullstack-Engineer.pdf"
-                  download
-                  className="link-quiet text-note text-body"
-                >
-                  Résumé (PDF)
-                </a>
-              </p>
-            </Reveal>
+      <Reveal>
+        <div className="reach">
+          <span className="av" aria-hidden="true">
+            PW
+          </span>
+          <div>
+            <b>
+              Prasanna Wagh <span>Pune, hybrid</span>
+            </b>
+            <p>
+              Send the job description to{" "}
+              <a className="link text-ink" href="mailto:prasannawagh146@gmail.com">
+                prasannawagh146@gmail.com
+              </a>
+              , or call{" "}
+              <a className="link text-ink" href="tel:+917798701635">
+                +91 77987 01635
+              </a>
+              .
+            </p>
           </div>
-        </Rail>
-      </div>
+          <div className="ctas">
+            <a className="btn dark" href="mailto:prasannawagh146@gmail.com">
+              Email me
+            </a>
+            <a className="btn" href="/Prasanna-Wagh-Fullstack-Engineer.pdf" download>
+              Résumé
+            </a>
+          </div>
+        </div>
+      </Reveal>
+
+      <Reveal>
+        <p className="note-box">
+          <b>The details.</b> Based in Pune, Maharashtra, and open to on-site or hybrid work. I speak
+          English, Hindi and Marathi.
+        </p>
+      </Reveal>
     </section>
   );
 }

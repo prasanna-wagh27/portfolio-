@@ -1,87 +1,109 @@
-const LINKS = [
-  { label: "GitHub", href: "https://github.com/prasanna-wagh27" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/prasanna-wagh27" },
-  { label: "prasannawagh146@gmail.com", href: "mailto:prasannawagh146@gmail.com" },
+import Link from "next/link";
+
+import HeroArt from "./HeroArt";
+
+const STACK = ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "Redis", "BullMQ", "Docker"];
+
+/**
+ * Figures in the band are the same ones in the experience list, each with the
+ * sentence that says what it measures, so none of them stands on its own.
+ */
+const STATS = [
+  { v: "~60%", k: "fewer auth support issues after replacing the hosted provider" },
+  { v: "~40%", k: "fewer redundant database queries, behind a Redis cache" },
+  { v: "<10 min", k: "from merge to deployed, for anyone on the team" },
+  { v: "10,000+", k: "students on the university platform I co-built" },
 ];
 
 export default function Masthead() {
   return (
-    <header id="top" className="wash-top relative scroll-mt-20">
-      <div className="mx-auto max-w-5xl px-6 pb-12 pt-12 sm:px-10 sm:pb-16 sm:pt-20">
-        <h1 className="rise t-name text-ink">
-          Prasanna Wagh<span className="accent-dot">.</span>
-        </h1>
-
-        <div className="rise mt-8 max-w-[58ch]" style={{ "--d": "60ms" } as React.CSSProperties}>
-          <p className="text-prose text-body">
-            I am a full-stack engineer in Pune. I work across the whole thing: the database schema,
-            the API, the interface, and getting it deployed.
-          </p>
-
-          <p className="mt-6 text-prose text-body">
-            Right now I lead the build of a tour booking marketplace at{" "}
-            <span className="font-medium text-ink">Octogle Technologies</span>. It runs in Spain and
-            Europe, four role portals on one backend, with three engineers working alongside me.
-            Before that, two years on healthcare and government platforms in Java and Spring Boot.
-          </p>
+    <>
+      <section className="hero">
+        <div className="hero-art rise">
+          <HeroArt />
         </div>
 
-        <div
-          className="rise mt-8"
-          style={{ "--d": "120ms" } as React.CSSProperties}
-        >
-          {/* One solid action. The rest are links, set apart on their own line
-              so the row is not a mixed bag of a button and three bits of text. */}
-          <a
-            href="/Prasanna-Wagh-Fullstack-Engineer.pdf"
-            download
-            className="group inline-flex items-center gap-3 rounded-full bg-ink px-6 py-3 text-note font-medium text-white transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[2px] hover:shadow-[0_16px_34px_-16px_rgba(26,160,230,0.75)]"
-          >
-            Résumé
-            <svg
-              viewBox="0 0 16 16"
-              className="h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-[2px]"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M8 2.5v9m0 0 3.2-3.2M8 11.5 4.8 8.3M2.5 13.5h11" />
-            </svg>
-          </a>
+        <div>
+          <p className="mono eyebrow rise">
+            <i />
+            react / node / typescript / postgres
+          </p>
 
-          <ul className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-            {LINKS.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  target={l.href.startsWith("http") ? "_blank" : undefined}
-                  rel={l.href.startsWith("http") ? "noopener" : undefined}
-                  className="link-quiet text-fine text-muted"
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <h1 className="display rise" style={{ "--d": "40ms" } as React.CSSProperties}>
+            <span className="sel">
+              Prasanna Wagh
+              <b />
+              <b />
+              <b />
+              <b />
+            </span>{" "}
+            <span className="dim">full-stack engineer</span>
+          </h1>
+
+          <div className="rise" style={{ "--d": "80ms" } as React.CSSProperties}>
+            <p className="lede">
+              I started on Java and Spring Boot, building healthcare and government platforms, moved
+              across the whole stack, and now lead the build of a tour booking marketplace that runs
+              across Spain and Europe. I work on all of it: the schema, the API, the interface and the
+              deploy.
+            </p>
+            <p className="lede-2">
+              Based in Pune. Open to full-stack and product engineering roles, on site or hybrid.
+            </p>
+
+            <div className="ctas">
+              <a className="btn dark" href="#work">
+                See the work
+              </a>
+              <a className="btn" href="/Prasanna-Wagh-Fullstack-Engineer.pdf" download>
+                Download résumé
+              </a>
+            </div>
+
+            <p className="chk">
+              <span>
+                <span className="live" aria-hidden="true" />
+                Now at Octogle Technologies
+              </span>
+              <a href="mailto:prasannawagh146@gmail.com">prasannawagh146@gmail.com</a>
+              <a href="https://github.com/prasanna-wagh27" target="_blank" rel="noopener">
+                github ↗
+              </a>
+              <a href="https://www.linkedin.com/in/prasanna-wagh27" target="_blank" rel="noopener">
+                linkedin ↗
+              </a>
+            </p>
+          </div>
         </div>
+      </section>
 
-        <p
-          className="rise mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-note text-muted"
-          style={{ "--d": "180ms" } as React.CSSProperties}
-        >
-          <span className="inline-flex items-center gap-2">
-            <span className="dot-live h-[6px] w-[6px] rounded-full bg-brand" />
-            Pune, India
-          </span>
-          <span className="hidden text-line-2 sm:inline">·</span>
-          <span className="w-full sm:w-auto">
-            Open to full-stack and product engineering roles
-          </span>
-        </p>
+      <div className="strip">
+        <span>Day to day</span>
+        {STACK.map((s) => (
+          <b key={s}>{s}</b>
+        ))}
       </div>
-    </header>
+
+      <section className="band" aria-label="The current project in brief">
+        <div className="band-in">
+          <h2>
+            Four portals. <span>One backend.</span>
+            <br />
+            Live in Spain and Europe.
+          </h2>
+          <Link className="btn ghost" href="/work/tour-booking-marketplace">
+            How it is built
+          </Link>
+          <div className="stats">
+            {STATS.map((s) => (
+              <div key={s.v}>
+                <b>{s.v}</b>
+                <span>{s.k}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

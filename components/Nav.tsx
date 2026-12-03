@@ -5,28 +5,21 @@ import { useEffect, useState } from "react";
 import CommandMenu from "./CommandMenu";
 
 const SECTIONS = [
-  { hash: "#work", label: "Work" },
   { hash: "#experience", label: "Experience" },
-  { hash: "#toolkit", label: "Stack" },
+  { hash: "#work", label: "Work" },
+  { hash: "#path", label: "Path" },
+  { hash: "#stack", label: "Stack" },
+  { hash: "#contact", label: "Contact" },
 ];
 
 const RESUME = "/Prasanna-Wagh-Fullstack-Engineer.pdf";
-const EMAIL = "mailto:prasannawagh146@gmail.com";
 
 /**
  * `home` keeps section links as bare hashes on the homepage so they scroll
  * rather than navigate, and rewrites them to /#hash everywhere else.
  */
 export default function Nav({ home = true }: { home?: boolean }) {
-  const [stuck, setStuck] = useState(false);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setStuck(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -36,105 +29,70 @@ export default function Nav({ home = true }: { home?: boolean }) {
   }, [open]);
 
   const href = (hash: string) => (home ? hash : `/${hash}`);
-  const showMark = stuck || open || !home;
 
   return (
-    <div
-      className={`sticky top-0 z-50 transition-colors duration-500 ${
-        stuck || open ? "bg-white/85 backdrop-blur-xl" : "bg-transparent"
-      }`}
-    >
-      <div className="mx-auto flex h-16 max-w-5xl items-center gap-6 px-6 sm:px-10">
-        <a
-          href={home ? "#top" : "/"}
-          className={`flex-none text-note font-medium transition-[opacity,transform] duration-500 ${
-            showMark ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0"
-          }`}
-          aria-hidden={!showMark}
-          tabIndex={showMark ? 0 : -1}
-        >
-          Prasanna Wagh<span className="text-brand">.</span>
+    <>
+      <header className="topbar">
+        <a className="logo" href={home ? "#top" : "/"}>
+          prasanna wagh<sup>pune</sup>
         </a>
 
-        <nav className="ml-auto hidden items-center gap-8 sm:flex" aria-label="Sections">
+        <nav className="topbar-links hidden lg:flex" aria-label="Sections">
           {SECTIONS.map((l) => (
-            <a key={l.hash} href={href(l.hash)} className="link-quiet text-note text-body">
+            <a key={l.hash} href={href(l.hash)}>
               {l.label}
             </a>
           ))}
-          <CommandMenu />
-          <a href={RESUME} download className="link-quiet text-note font-medium text-ink">
-            Résumé
-          </a>
-          <a href={EMAIL} className="link-quiet text-note font-medium text-ink">
-            Email
-          </a>
         </nav>
+
+        <CommandMenu />
+
+        <a className="btn dark sm hidden sm:inline-flex" href={RESUME} download>
+          Résumé
+          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M8 2.5v9m0 0 3.2-3.2M8 11.5 4.8 8.3M2.5 13.5h11" />
+          </svg>
+        </a>
 
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          className="ml-auto inline-flex items-center gap-2 text-note font-medium text-ink sm:hidden"
+          className="btn sm lg:hidden"
         >
           {open ? "Close" : "Menu"}
-          <span className="relative flex h-3 w-4 flex-col justify-between" aria-hidden="true">
-            <span
-              className={`h-[1.5px] w-full origin-center rounded bg-current transition-transform duration-300 ${
-                open ? "translate-y-[5.25px] rotate-45" : ""
-              }`}
-            />
-            <span
-              className={`h-[1.5px] w-full rounded bg-current transition-opacity duration-200 ${
-                open ? "opacity-0" : ""
-              }`}
-            />
-            <span
-              className={`h-[1.5px] w-full origin-center rounded bg-current transition-transform duration-300 ${
-                open ? "-translate-y-[5.25px] -rotate-45" : ""
-              }`}
-            />
-          </span>
         </button>
-      </div>
+      </header>
 
       {open ? (
-        <div id="mobile-menu" className="border-t border-line bg-white/95 backdrop-blur-xl sm:hidden">
-          <nav className="mx-auto max-w-5xl px-6" aria-label="Sections">
+        <div id="mobile-menu" className="sticky top-[60px] z-40 border-y border-line bg-white min-[701px]:top-[72px] lg:hidden">
+          <nav className="px-[18px]" aria-label="Sections">
             <ul>
               {SECTIONS.map((l) => (
-                <li key={l.hash} className="border-b border-line">
+                <li key={l.hash} className="border-b border-line last:border-0">
                   <a
                     href={href(l.hash)}
                     onClick={() => setOpen(false)}
-                    className="block py-4 text-prose font-medium text-ink"
+                    className="flex items-center justify-between py-4 text-[17px] font-medium tracking-[-0.02em] text-ink"
                   >
                     {l.label}
+                    <span className="mono" aria-hidden="true">→</span>
                   </a>
                 </li>
               ))}
-              <li className="border-b border-line">
-                <a href={RESUME} download className="block py-4 text-prose font-medium text-ink">
-                  Résumé
-                </a>
-              </li>
             </ul>
-            <a href={EMAIL} className="block border-b border-line py-4 text-prose font-medium text-ink">
-              Email
-            </a>
-            <div className="h-5" />
+            <div className="flex gap-2 pb-5 pt-1">
+              <a className="btn dark flex-1" href={RESUME} download>
+                Résumé
+              </a>
+              <a className="btn flex-1" href="mailto:prasannawagh146@gmail.com">
+                Email
+              </a>
+            </div>
           </nav>
         </div>
       ) : null}
-
-      <div
-        className={`mx-auto max-w-5xl px-6 transition-opacity duration-500 sm:px-10 ${
-          stuck && !open ? "opacity-100" : "opacity-0"
-        }`}
-      >
-        <hr className="rule" />
-      </div>
-    </div>
+    </>
   );
 }

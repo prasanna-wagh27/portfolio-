@@ -29,10 +29,11 @@ export default function CommandMenu() {
 
   const items: Item[] = useMemo(
     () => [
-      { label: "Selected work", hint: "Section", keywords: "projects marketplace built", run: () => go("#work") },
+      { label: "Work", hint: "Section", keywords: "projects marketplace built sendkart", run: () => go("#work") },
       { label: "Experience", hint: "Section", keywords: "work jobs roles octogle averta", run: () => go("#experience") },
-      { label: "Toolkit", hint: "Section", keywords: "tech stack skills react node typescript", run: () => go("#toolkit") },
-      { label: "Background", hint: "Section", keywords: "education certification details", run: () => go("#background") },
+      { label: "Path", hint: "Section", keywords: "education degree certification background career", run: () => go("#path") },
+      { label: "Stack", hint: "Section", keywords: "tech stack toolkit skills react node typescript github", run: () => go("#stack") },
+      { label: "Contact", hint: "Section", keywords: "hire email phone call details", run: () => go("#contact") },
       {
         label: "Tour Booking Marketplace",
         hint: "Case study",
@@ -154,10 +155,10 @@ export default function CommandMenu() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Open command menu"
-        className="group hidden items-center gap-2 rounded-full py-1.5 pl-3.5 pr-2 text-fine text-muted transition-colors hover:text-ink sm:inline-flex"
+        className="group inline-flex items-center gap-2 py-1.5 text-[14px] text-[#555] transition-colors hover:text-ink"
       >
         Search
-        <kbd className="rounded-[5px] bg-tint px-1.5 py-0.5 font-mono text-label text-brand-large transition-colors group-hover:bg-white">
+        <kbd className="hidden rounded-[4px] border border-line-2 bg-white px-1.5 py-0.5 font-mono text-label text-ink transition-colors group-hover:border-ink sm:inline">
           ⌘K
         </kbd>
       </button>
@@ -179,7 +180,7 @@ export default function CommandMenu() {
 
           <div
             onKeyDown={onListKey}
-            className="relative w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgba(11,26,36,0.1),0_30px_60px_-24px_rgba(11,26,36,0.35),0_0_0_1px_rgba(26,160,230,0.16)]"
+            className="relative w-full max-w-lg overflow-hidden rounded-2xl bg-white border border-line-2 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.4)]"
             style={{ animation: "rise 0.28s cubic-bezier(0.22,1,0.36,1) both" }}
           >
             <div className="flex items-center gap-3 border-b border-line px-4">

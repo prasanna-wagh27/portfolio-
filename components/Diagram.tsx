@@ -12,10 +12,10 @@
 type Tone = "surface" | "api" | "data" | "worker";
 
 const TONE: Record<Tone, { fill: string; stroke: string; title: string; sub: string }> = {
-  surface: { fill: "#ffffff", stroke: "rgba(26,160,230,0.32)", title: "#08151d", sub: "#566f7d" },
-  api: { fill: "#0a1f2e", stroke: "rgba(98,233,255,0.34)", title: "#ffffff", sub: "#9fc0d2" },
-  data: { fill: "#e7f6fe", stroke: "rgba(26,160,230,0.34)", title: "#08151d", sub: "#41677d" },
-  worker: { fill: "#ffffff", stroke: "rgba(26,160,230,0.24)", title: "#102434", sub: "#566f7d" },
+  surface: { fill: "#ffffff", stroke: "#d6d6d3", title: "#0d0d0d", sub: "#6f6f6f" },
+  api: { fill: "#0d0d0d", stroke: "#0d0d0d", title: "#ffffff", sub: "#b5b5b5" },
+  data: { fill: "#f6f6f4", stroke: "#d6d6d3", title: "#0d0d0d", sub: "#5c5c5c" },
+  worker: { fill: "#ffffff", stroke: "#a3a3a3", title: "#2a2a2a", sub: "#6f6f6f" },
 };
 
 function Box({
@@ -45,7 +45,7 @@ function Box({
         y={y}
         width={w}
         height={h}
-        rx="12"
+        rx="8"
         fill={t.fill}
         stroke={t.stroke}
         strokeWidth="1.25"
@@ -74,9 +74,9 @@ function Box({
 /** Vertical connector with a small head, drawn top down. */
 function Down({ x, from, to }: { x: number; from: number; to: number }) {
   return (
-    <g stroke="rgba(26,160,230,0.55)" strokeWidth="1.25" fill="none">
+    <g stroke="#8a8a8a" strokeWidth="1.25" fill="none">
       <path d={`M${x} ${from}V${to - 6}`} />
-      <path d={`M${x - 4} ${to - 6} ${x} ${to} ${x + 4} ${to - 6}`} fill="rgba(26,160,230,0.55)" stroke="none" />
+      <path d={`M${x - 4} ${to - 6} ${x} ${to} ${x + 4} ${to - 6}`} fill="#8a8a8a" stroke="none" />
     </g>
   );
 }
@@ -95,20 +95,19 @@ function Frame({
   width: number;
 }) {
   return (
-    <figure className="diagram">
-      <figcaption className="visual-head flex items-baseline justify-between gap-4 px-6 py-4">
-        <span className="t-label text-muted">{label}</span>
-        <span className="text-meta text-faint lg:hidden">swipe</span>
+    <figure className="figure diagram">
+      <figcaption>
+        <span className="mono">{label}</span>
+        <span className="mono lg:hidden" aria-hidden="true">swipe →</span>
       </figcaption>
       {/* Scrolls rather than scales below 620px: shrinking the whole frame to a
-          phone would take the labels under 7px and make the diagram useless. The
-          mask fades the cut edge so it reads as continuing, not as clipped. */}
-      <div className="diagram-scroll overflow-x-auto px-6 py-8">
+          phone would take the labels under 7px and make the diagram useless. */}
+      <div className="overflow-x-auto px-5 py-7">
         <svg
           viewBox={`0 0 ${width} 452`}
           role="img"
           aria-label={alt}
-          className="block h-auto w-full min-w-[620px]"
+          className="mx-auto block h-auto w-full max-w-[1040px] min-w-[620px]"
           fontFamily="inherit"
         >
           {children}
@@ -124,7 +123,7 @@ const COL = [20, 255, 490, 725];
 const CW = 195;
 
 function Bus({ y, from, to }: { y: number; from: number; to: number }) {
-  return <path d={`M${from} ${y}H${to}`} stroke="rgba(26,160,230,0.4)" strokeWidth="1.25" fill="none" />;
+  return <path d={`M${from} ${y}H${to}`} stroke="#a3a3a3" strokeWidth="1.25" fill="none" />;
 }
 
 function TourDiagram() {
