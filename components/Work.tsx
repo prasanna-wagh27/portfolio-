@@ -14,42 +14,59 @@ export default function Work() {
       <Reveal>
         <div className="sec-h">
           <h2>
-            Work <span>a few things I&apos;ve built</span>
+            Work <span>what I&apos;ve built</span>
           </h2>
-          <p>The first two are client products, so the code is private. The third one is mine.</p>
         </div>
       </Reveal>
 
-      <div className="grid3">
+      <ol className="projs">
         {PROJECTS.map((p, i) => {
           const Art = ART[p.art];
           return (
-            <Reveal key={p.slug} delay={i * 80} className="h-full">
-              <article className="proj" id={`w-${p.slug}`}>
-                <div className="proj-art">
-                  <Art />
-                </div>
-                <div className="proj-body">
-                  <span className="mono">
-                    {p.live ? <span className="live pos" aria-hidden="true" /> : null}
-                    {p.label}
-                  </span>
-                  <h3>{p.name}</h3>
-                  <p>{p.summary}</p>
-                  <div className="proj-foot">
-                    {p.stack.length ? <span className="stack">{p.stack.join(" · ")}</span> : <span />}
-                    {p.link ? (
-                      <a className="chip" href={p.link.href} target="_blank" rel="noopener">
-                        {p.link.label} ↗
-                      </a>
-                    ) : null}
+            <li key={p.slug}>
+              <Reveal>
+                <article className="proj" id={`w-${p.slug}`}>
+                  <div className="proj-art">
+                    <Art />
                   </div>
-                </div>
-              </article>
-            </Reveal>
+                  <div className="proj-body">
+                    <span className="mono">
+                      {String(i + 1).padStart(2, "0")}
+                      {p.label ? (
+                        <>
+                          <span className="sep" aria-hidden="true">
+                            ·
+                          </span>
+                          {p.live ? <span className="live pos" aria-hidden="true" /> : null}
+                          {p.label}
+                        </>
+                      ) : null}
+                    </span>
+                    <h3>{p.name}</h3>
+                    <p className="proj-meta">
+                      {p.role} · {p.period}
+                    </p>
+                    <p>{p.about}</p>
+                    <p>{p.built}</p>
+                    <div className="proj-foot">
+                      {p.stack.length ? (
+                        <span className="stack">
+                          <b>Stack</b> {p.stack.join(", ")}
+                        </span>
+                      ) : null}
+                      {p.link ? (
+                        <a className="chip" href={p.link.href} target="_blank" rel="noopener">
+                          {p.link.label} ↗
+                        </a>
+                      ) : null}
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            </li>
           );
         })}
-      </div>
+      </ol>
     </section>
   );
 }

@@ -6,8 +6,8 @@ import { EMAIL, RESUME } from "@/lib/site";
 import CommandMenu from "./CommandMenu";
 
 const SECTIONS = [
-  { hash: "#experience", label: "Experience" },
   { hash: "#work", label: "Work" },
+  { hash: "#experience", label: "Experience" },
   { hash: "#education", label: "Education" },
   { hash: "#stack", label: "Stack" },
   { hash: "#contact", label: "Contact" },
