@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: "Prasanna Wagh · Full-Stack Engineer",
   description:
-    "Full-stack engineer in Pune. I lead the build of a tour booking marketplace live across Spain and Europe, and work on the whole slice: schema, API, interface and deploy.",
+    "Full-stack developer in Pune. I build web products end to end with React, Node.js, TypeScript and PostgreSQL, including the AI features.",
   keywords: [
     "Full Stack Developer",
     "React",
@@ -23,14 +23,14 @@ export const metadata: Metadata = {
     url: SITE,
     title: "Prasanna Wagh · Full-Stack Engineer",
     description:
-      "Four role portals on one backend, live across Spain and Europe. Case studies with the decisions and the measurements behind each number.",
+      "Full-stack developer in Pune. React, Node.js, TypeScript, PostgreSQL, and the AI features on top.",
     siteName: "Prasanna Wagh",
   },
   twitter: {
     card: "summary_large_image",
     title: "Prasanna Wagh · Full-Stack Engineer",
     description:
-      "Full-stack engineer who works on the whole slice. Case studies with the architecture, the trade-offs and the measurements.",
+      "Full-stack developer in Pune. React, Node.js, TypeScript, PostgreSQL, and the AI features on top.",
   },
   alternates: { canonical: SITE },
   robots: { index: true, follow: true },
@@ -71,7 +71,8 @@ const personSchema = {
     "PostgreSQL",
     "Redis",
     "Docker",
-    "System Design",
+    "OpenAI API",
+    "RAG",
   ],
 };
 

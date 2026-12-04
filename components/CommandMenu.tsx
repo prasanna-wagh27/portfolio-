@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
+import { RESUME } from "@/lib/site";
+
 type Item = {
   label: string;
   hint: string;
@@ -29,27 +31,17 @@ export default function CommandMenu() {
 
   const items: Item[] = useMemo(
     () => [
-      { label: "Work", hint: "Section", keywords: "projects marketplace built sendkart", run: () => go("#work") },
-      { label: "Experience", hint: "Section", keywords: "work jobs roles octogle averta", run: () => go("#experience") },
-      { label: "Path", hint: "Section", keywords: "education degree certification background career", run: () => go("#path") },
+      { label: "Work", hint: "Section", keywords: "projects marketplace built klino", run: () => go("#work") },
+      { label: "Experience", hint: "Section", keywords: "work jobs roles octogle averta education degree", run: () => go("#experience") },
       { label: "Stack", hint: "Section", keywords: "tech stack toolkit skills react node typescript github", run: () => go("#stack") },
       { label: "Contact", hint: "Section", keywords: "hire email phone call details", run: () => go("#contact") },
       {
-        label: "Tour Booking Marketplace",
-        hint: "Case study",
-        keywords: "project spain europe redis bullmq portals",
+        label: "Klino",
+        hint: "klino.in",
+        keywords: "project loyalty stamp cards product",
         run: () => {
           setOpen(false);
-          window.location.href = "/work/tour-booking-marketplace";
-        },
-      },
-      {
-        label: "AI-Powered Recruiter Marketplace",
-        hint: "Case study",
-        keywords: "project recruiter candidate employer commission",
-        run: () => {
-          setOpen(false);
-          window.location.href = "/work/recruiter-marketplace";
+          window.open("https://klino.in", "_blank", "noopener");
         },
       },
       {
@@ -63,12 +55,12 @@ export default function CommandMenu() {
         },
       },
       {
-        label: "Download résumé",
+        label: "Résumé",
         hint: "PDF",
         keywords: "cv resume pdf download",
         run: () => {
           setOpen(false);
-          window.location.href = "/Prasanna-Wagh-Fullstack-Engineer.pdf";
+          window.open(RESUME, "_blank", "noopener");
         },
       },
       {

@@ -2,30 +2,22 @@ import type { ReactNode } from "react";
 
 import Reveal from "./Reveal";
 
-/**
- * Text, not a wall of logos. Grouped by where each tool sits in a system,
- * because that is the question a reader is actually asking.
- */
 const GROUPS: { title: string; items: string[] }[] = [
   {
     title: "Frontend",
-    items: ["React", "TypeScript", "Next.js", "Angular", "Tailwind CSS", "React Query", "Zustand"],
-  },
-  { title: "Backend", items: ["Node.js", "Express", "Java", "Spring Boot", "TypeORM"] },
-  {
-    title: "Data and infrastructure",
-    items: ["PostgreSQL", "MySQL", "Redis", "BullMQ", "Docker", "Railway", "GitHub Actions"],
+    items: ["React", "Next.js", "TypeScript", "Vite", "Tailwind CSS", "Material UI", "Zustand", "React Query"],
   },
   {
-    title: "Engineering",
-    items: [
-      "REST API design",
-      "Authentication and RBAC",
-      "Caching and query tuning",
-      "CI/CD",
-      "System design",
-      "Code review",
-    ],
+    title: "Backend",
+    items: ["Node.js", "Express", "REST APIs", "TypeORM", "JWT and RBAC", "BullMQ", "Java", "Spring Boot"],
+  },
+  {
+    title: "Data and DevOps",
+    items: ["PostgreSQL", "pgvector", "MySQL", "Redis", "Docker", "Railway", "Vercel", "GitHub Actions"],
+  },
+  {
+    title: "AI",
+    items: ["OpenAI API", "RAG", "Embeddings", "Tool calling", "Structured outputs", "Claude Code"],
   },
 ];
 
@@ -38,9 +30,8 @@ export default function Toolkit({ children }: { children?: ReactNode }) {
       <Reveal>
         <div className="sec-h">
           <h2>
-            Stack <span>in full</span>
+            Stack <span>what I use</span>
           </h2>
-          <p>What I reach for, grouped by where it sits in the system.</p>
         </div>
       </Reveal>
 

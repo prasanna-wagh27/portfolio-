@@ -259,9 +259,6 @@
   }
   .hero > * { position: relative; }
   .hero.single { grid-template-columns: 1fr; padding-top: 32px; padding-bottom: 56px; }
-  .hero-art { display: flex; justify-content: center; }
-  .art { width: min(340px, 100%); height: auto; }
-
   .eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; }
   .eyebrow i { width: 30px; height: 1px; background: var(--color-dim); flex: none; }
 
@@ -274,8 +271,6 @@
   }
   .display .dim { color: var(--color-dim); display: block; font-weight: 300; }
   .display.sm { font-size: clamp(40px, 6vw, 76px); }
-  .display .tagline { font-size: 0.5em; line-height: 1.1; letter-spacing: -0.035em; margin-top: 14px; max-width: 26ch; }
-
   /* a word wrapped in a design-tool selection box, with four handles */
   .sel {
     position: relative;
@@ -325,46 +320,6 @@
   }
   .live.pos { background: var(--color-pos); animation-name: pulse-pos; }
 
-  /* ---------- strip under the hero ---------- */
-  .strip {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 30px;
-    margin: 0 44px;
-    padding: 22px 0;
-    border-top: 1px solid var(--color-line);
-    font-size: 13px;
-    color: var(--color-muted);
-  }
-  .strip b { font-weight: 500; color: var(--color-ink); font-size: 15px; letter-spacing: -0.02em; }
-  .strip span { margin-right: 6px; }
-
-  /* ---------- the dark band ---------- */
-  .band {
-    background: #0d0d0d radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1.2px) 0 0 / 14px 14px;
-    color: #fff;
-  }
-  .band-in { padding: 64px 44px 40px; }
-  .band h2 {
-    font-weight: 500;
-    font-size: clamp(40px, 6.4vw, 80px);
-    line-height: 1;
-    letter-spacing: -0.05em;
-    margin: 0 0 30px;
-  }
-  .band h2 span { color: #8c8c8c; font-weight: 300; }
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.25);
-    margin-top: 46px;
-    padding-top: 24px;
-  }
-  .stats b { display: block; font-weight: 300; font-size: 36px; letter-spacing: -0.04em; line-height: 1.1; }
-  .stats span { display: block; margin-top: 4px; font-size: 12.5px; line-height: 1.45; color: #bbb; max-width: 28ch; }
-
   /* ---------- sections ---------- */
   .sec { padding: 80px 44px 30px; scroll-margin-top: 72px; }
   .sec-h {
@@ -384,17 +339,6 @@
   }
   .sec-h h2 span { color: var(--color-dim); font-weight: 300; }
   .sec-h p { max-width: 44ch; color: var(--color-muted); font-size: 14px; margin: 0; }
-
-  .fnav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-  .fnav a {
-    font-size: 13px;
-    border: 1px solid var(--color-line-2);
-    border-radius: 99px;
-    padding: 5px 12px;
-    text-decoration: none;
-    transition: border-color 0.2s;
-  }
-  .fnav a:hover { border-color: var(--color-ink); }
 
   /* ---------- feature row: text left, list right ---------- */
   .feat {
@@ -417,8 +361,6 @@
   .feat h3 { font-weight: 500; font-size: 34px; letter-spacing: -0.04em; margin: 6px 0 8px; line-height: 1.1; }
   .feat-l > p { color: #444; margin: 0 0 14px; }
   .feat-l > p.role { color: var(--color-ink); font-weight: 500; margin-bottom: 6px; }
-  .feat h4 { font-weight: 500; font-size: 18px; letter-spacing: -0.02em; margin: 0 0 14px; }
-  .feat-wide { grid-column: 1 / -1; min-width: 0; }
 
   .pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
   .pill {
@@ -452,24 +394,6 @@
   .specs dt { color: var(--color-muted); }
   .specs dd { margin: 0; min-width: 0; }
   .specs.wide > div { grid-template-columns: 200px 1fr; padding: 14px 0; font-size: 14.5px; }
-  .specs.dark { border-top: 0; }
-  .specs.dark > div { border-color: rgba(255, 255, 255, 0.16); font-size: 14px; line-height: 1.55; padding: 12px 0; }
-  .specs.dark dt { color: #8c8c8c; }
-  .specs.dark dd { color: #d9d9d9; }
-
-  /* "The catch." box */
-  .catch {
-    font-size: 13.5px;
-    color: #444;
-    background: var(--color-tint);
-    border-radius: 8px;
-    padding: 10px 12px;
-    margin: 0 0 14px;
-  }
-  .catch b { color: var(--color-ink); font-weight: 600; }
-
-  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-
   /* numbered list, 01 02 03 in mono */
   .steps { margin: 0 0 14px; padding: 0; list-style: none; counter-reset: s; }
   .steps li {
@@ -491,86 +415,6 @@
     color: var(--color-muted);
   }
   .steps li b { color: var(--color-ink); font-weight: 600; }
-  .steps.on-dark li { color: #d9d9d9; }
-  .steps.on-dark li::before { color: #8c8c8c; }
-
-  /* ---------- cards ---------- */
-  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  .card {
-    border: 1px solid var(--color-line);
-    border-radius: 12px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    background: #fff;
-    min-width: 0;
-    height: 100%;
-    transition: border-color 0.25s, box-shadow 0.25s;
-  }
-  .card:hover { border-color: var(--color-line-2); box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.2); }
-  .thumb {
-    position: relative;
-    aspect-ratio: 16 / 7.5;
-    background: var(--color-tint) radial-gradient(#cfcfcb 1px, transparent 1.2px) 0 0 / 9px 9px;
-    border-bottom: 1px solid var(--color-line);
-  }
-  .thumb .tag {
-    position: absolute;
-    left: 10px;
-    top: 10px;
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    background: #fff;
-    padding: 3px 6px;
-    border-radius: 3px;
-  }
-  .thumb .key {
-    position: absolute;
-    left: 12px;
-    bottom: 12px;
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    line-height: 1.35;
-    background: #fff;
-    padding: 4px 7px;
-    border-radius: 4px;
-    width: fit-content;
-    max-width: calc(100% - 100px);
-  }
-  .thumb .n {
-    position: absolute;
-    right: 10px;
-    bottom: -2px;
-    font-weight: 300;
-    font-size: 52px;
-    letter-spacing: -0.05em;
-    color: var(--color-dim);
-    line-height: 1;
-  }
-  .cb { padding: 16px 16px 14px; display: flex; flex-direction: column; flex: 1; min-width: 0; }
-  .cb h3 { font-weight: 500; font-size: 19px; letter-spacing: -0.03em; margin: 0 0 6px; }
-  .cb .bl { font-size: 13.5px; color: #444; margin: 0; }
-  .cb .sub { font-size: 13px; color: var(--color-muted); margin: 0 0 8px; }
-
-  /* the figure frame for a system diagram */
-  .figure {
-    border: 1px solid var(--color-line);
-    border-radius: 12px;
-    overflow: hidden;
-    background: var(--color-tint) radial-gradient(#dcdcd8 1px, transparent 1.2px) 0 0 / 9px 9px;
-  }
-  .figure figcaption {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--color-line);
-    background: #fff;
-  }
 
   /* soft notes box */
   .note-box {
@@ -645,21 +489,14 @@
 
   /* ---------- responsive ---------- */
   @media (max-width: 1000px) {
-    .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .feat { grid-template-columns: 1fr; gap: 20px; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 700px) {
     .frame { margin: 0; border-radius: 0; }
     .topbar { padding: 0 18px; height: 60px; }
     .hero { grid-template-columns: 1fr; padding: 22px 18px 30px; gap: 8px; }
-    .hero-art { order: 2; justify-content: flex-start; margin-top: 18px; }
-    .art { width: 150px; }
-    .strip { margin: 0 18px; gap: 8px 18px; }
-    .band-in { padding: 44px 18px 30px; }
     .sec { padding: 56px 18px 20px; scroll-margin-top: 60px; }
     .sec-h { flex-direction: column; align-items: flex-start; gap: 12px; }
-    .grid3, .grid2 { grid-template-columns: 1fr; }
     .feat h3 { font-size: 28px; }
     .specs > div, .specs.wide > div { grid-template-columns: 96px 1fr; }
     .reach { flex-wrap: wrap; }
@@ -746,16 +583,9 @@
     70%  { box-shadow: 0 0 0 7px rgba(15, 122, 85, 0); }
     100% { box-shadow: 0 0 0 0 rgba(15, 122, 85, 0); }
   }
-  @keyframes packet {
-    0%, 100% { opacity: 0; }
-    10%, 30% { opacity: 1; }
-    45%      { opacity: 0; }
-  }
-
   .rise { animation: rise 0.5s var(--ease-soft) both; animation-delay: var(--d, 0ms); }
   .reveal { opacity: 0; transform: translateY(12px); }
   .reveal-in { animation: rise 0.5s var(--ease-soft) both; animation-delay: var(--d, 0ms); }
-  .packet { opacity: 0; animation: packet 2.4s linear infinite; }
 
   @media (prefers-reduced-motion: reduce) {
     .rise,
@@ -766,6 +596,5 @@
       opacity: 1 !important;
       transform: none !important;
     }
-    .packet { animation: none !important; opacity: 0 !important; }
   }
 }

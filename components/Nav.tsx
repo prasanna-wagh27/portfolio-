@@ -2,17 +2,15 @@
 
 import { useEffect, useState } from "react";
 
+import { EMAIL, RESUME } from "@/lib/site";
 import CommandMenu from "./CommandMenu";
 
 const SECTIONS = [
   { hash: "#experience", label: "Experience" },
   { hash: "#work", label: "Work" },
-  { hash: "#path", label: "Path" },
   { hash: "#stack", label: "Stack" },
   { hash: "#contact", label: "Contact" },
 ];
-
-const RESUME = "/Prasanna-Wagh-Fullstack-Engineer.pdf";
 
 /**
  * `home` keeps section links as bare hashes on the homepage so they scroll
@@ -47,7 +45,7 @@ export default function Nav({ home = true }: { home?: boolean }) {
 
         <CommandMenu />
 
-        <a className="btn dark sm hidden sm:inline-flex" href={RESUME} download>
+        <a className="btn dark sm hidden sm:inline-flex" href={RESUME} target="_blank" rel="noopener">
           Résumé
           <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M8 2.5v9m0 0 3.2-3.2M8 11.5 4.8 8.3M2.5 13.5h11" />
@@ -83,10 +81,10 @@ export default function Nav({ home = true }: { home?: boolean }) {
               ))}
             </ul>
             <div className="flex gap-2 pb-5 pt-1">
-              <a className="btn dark flex-1" href={RESUME} download>
+              <a className="btn dark flex-1" href={RESUME} target="_blank" rel="noopener">
                 Résumé
               </a>
-              <a className="btn flex-1" href="mailto:prasannawagh146@gmail.com">
+              <a className="btn flex-1" href={`mailto:${EMAIL}`}>
                 Email
               </a>
             </div>

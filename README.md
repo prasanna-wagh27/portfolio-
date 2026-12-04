@@ -3,33 +3,29 @@
 Personal site for **Prasanna Wagh**, full-stack engineer (React · Node.js ·
 TypeScript · PostgreSQL).
 
-A short intro, where the work happened, the work itself, how I got here, the
-stack, and how to get in touch. Each of the two main projects has a page
-explaining how the system is put together.
+A short intro, experience, three projects, the stack and how to get in touch.
+One page, kept short on purpose.
 
 **Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4.**
 
 ## Sections
 
-Hero, stack strip, a dark band with the current project in brief, Experience,
-Work, Path, Stack (with the live GitHub line), Contact.
+Hero, Experience (with education as the last row), Work, Stack (with the live
+GitHub line), Contact.
 
-Old anchors (`#toolkit`, `#github`, `#background`) are kept as aliases so
-links shared before the redesign still land on the right section.
-
-Each featured project also has a page at `/work/[slug]`: the problem, what was
-built, the surfaces, the decisions behind it, the outcome, and what was left out
-on purpose.
+Old anchors (`#toolkit`, `#github`) are kept as aliases. The old case study
+pages at `/work/[slug]` were removed and redirect to `/#work`.
 
 ## Things this site deliberately does not do
 
 Recorded because an earlier version did all of them, and they made the page read
 like an agency landing page rather than like a person:
 
-**No bare figures.** The dark band does show four numbers, because the layout
-calls for it, but each one carries the sentence that says what it measures, and
-every one also appears inside the experience bullet it came from. A number with
-no sentence next to it reads as boasting.
+**No bare figures.** Every number sits inside the sentence that says what it
+measures. A number with no sentence next to it reads as boasting.
+
+**No architecture diagrams.** They made one client project look like the whole
+story. Each project gets a short paragraph instead.
 
 **No slogan headings.** No "the interesting part", no "what I chose, what it
 cost", no "building something complicated? let's talk". Section labels say what
@@ -41,47 +37,25 @@ project" was the single most generic thing on the page and it is gone.
 **No em dashes or en dashes** anywhere in the copy. They are a tell, and commas
 and full stops do the same work.
 
-**No ownership chip clouds.** What was owned is stated once, in a sentence, on
-the case study.
+The stack appears once as a list, plus a short comma-separated line per
+project.
 
-The stack appears once as a toolkit, plus a short comma-separated line per
-project. It used to appear three times, in a grid of forty brand marks.
+## Content
 
-## Content lives in one file
+Projects are in `lib/work.ts`, roles in `components/Experience.tsx`, the stack
+in `components/Toolkit.tsx`. Every figure matches the résumé in `public/`.
 
-`lib/work.ts` is the single source of truth for the work section and every case
-study page. Editing a project there updates the card, the case study, the
-command menu target and the static route.
-
-### Adding a real screenshot
-
-The project cards and case-study headers currently show a **system diagram**
-because both main projects are client codebases with no public UI. A
-screenshot takes priority the moment one exists:
-
-```ts
-// lib/work.ts
-shot: "/work/tour-booking.png",
-shotAlt: "Customer booking flow, availability step",
-```
-
-Drop the file in `public/work/`. `components/ProjectVisual.tsx` prefers `shot`
-and falls back to the diagram, so nothing else needs to change.
-
-### The diagrams
-
-`components/Diagram.tsx` draws them by hand in SVG, no library, no rendered
-image. They show the real request path (four surfaces → one API → Postgres,
-Redis, BullMQ → workers) rather than decoration. Below 620px they scroll
-horizontally instead of scaling, because a 940-wide viewBox squeezed onto a
-phone puts the labels under 7px.
+**The résumé opens in a new tab** instead of using the `download` attribute.
+Phone browsers and the in-app browsers in LinkedIn, WhatsApp and Gmail often
+ignore `download` and do nothing. `next.config.ts` serves the PDF inline with a
+proper filename, so saving it from the viewer keeps the name.
 
 ## The roadmap page
 
 `/roadmap` is a private working page: an interview preparation plan with a tick
-box against every topic. It is linked from the footer and from nowhere else, is
-absent from the nav and the command menu, and carries `noindex, nofollow` so it
-stays out of search results.
+box against every topic. Nothing links to it, not the nav, the footer or the
+command menu, so you open it by typing the URL. It carries `noindex, nofollow`
+so it stays out of search results.
 
 **Three levels: phase, module, topic.** The topic is the unit of work and the
 only thing with a tick box. The first version of this page had one tick per
@@ -142,33 +116,21 @@ inflate the completed count.
 Content is in `lib/roadmap.ts`. Topic ids are `module.slug` and are what gets
 stored, so a label can be reworded freely, but changing a slug loses that tick.
 
-## Technology icons
-
-Brand marks are generated from the [Simple Icons](https://simpleicons.org)
-package (CC0) into `lib/icons.ts`, never hand-drawn. Regenerate with:
-
-```bash
-node scripts/gen-icons.mjs
-```
-
-A tool with no official mark (BullMQ) renders as a plain text label rather than
-an invented logo.
-
 ## Design system
 
 The visual language is a white sheet in a rounded frame (22px radius, 1360px
-max) on a warm grey ground, with a grid-paper hero that fades to white, a dark
-band with a dot pattern, and hairline-ruled rows throughout.
+max) on a warm grey ground, with a grid-paper hero that fades to white, and
+hairline-ruled rows throughout.
 
 | Token | Value | Use |
 | --- | --- | --- |
 | ground | `#efefed` | page behind the frame |
-| ink | `#0d0d0d` | text, dark buttons, the band |
+| ink | `#0d0d0d` | text, dark buttons |
 | body | `#444444` | paragraphs (9.7:1) |
 | muted | `#6f6f6f` | secondary text (5.0:1) |
 | dim | `#a3a3a3` | the light half of headings, big numerals, decoration only |
 | line / line-2 | `#e7e7e5` / `#d6d6d3` | rules and borders |
-| soft | `#f6f6f4` | "the hard part" boxes, notes, dotted thumbnails |
+| soft | `#f6f6f4` | notes |
 | accent | `#ff2e7e` | the live marker, focus ring, progress bar. Never body text |
 
 **Type.** Inter Tight for everything, JetBrains Mono for labels set in small
@@ -180,24 +142,17 @@ the second half of each heading in weight 300 and the dim grey.
 
 - `.sel`, a word wrapped in a design-tool selection box with four handles, used
   once, on the name.
-- `.feat`, a two-column row: big dim numeral, mono label, title, pills, a
-  key/value `.specs` list and a `.catch` box on the left, a `.steps` list
-  numbered 01, 02, 03 on the right.
-- `.card` with a dotted `.thumb`, used for the Path section.
-- `.figure`, the dotted frame the system diagrams sit in.
+- `.feat`, a two-column row for each job: big dim numeral, dates, title and
+  pills on the left, a `.steps` list numbered 01, 02, 03 on the right.
+- `.side`, a one-column row with a numeral, used for the projects and education.
 - `.reach`, the contact row with a monogram, a line of copy and two buttons.
 
-**The hero drawing** (`components/HeroArt.tsx`) is the tour marketplace's
-request path drawn as a dot matrix: four portals, one API, three stores, a
-worker. It is generated on a 6px grid rather than drawn by hand. A few pink
-cells walk down the connectors; they switch off under reduced motion.
+**Copy.** First person, plain, specific, short. Each role has one line of
+context, then a numbered list of what I did, with the figure in bold inside the
+sentence that explains it.
 
-**Copy.** First person, plain, specific. Each role opens with one paragraph of
-context (what the company does, where I sat), then a numbered list of what I
-did, with the figure in bold inside the sentence that explains it.
-
-**Motion.** A 12px rise on scroll, a pulsing live dot, the pink packets in the
-hero, and a two pixel progress bar. All of it stops under
+**Motion.** A 12px rise on scroll, a pulsing live dot and a two pixel progress
+bar. All of it stops under
 `prefers-reduced-motion: reduce`.
 
 The Tailwind token names from the previous design (`ink`, `body`, `muted`,
@@ -206,11 +161,11 @@ roadmap board and command menu follow it without being rewritten.
 
 ## Other decisions worth recording
 
-**A command menu** opens on ⌘K or Ctrl+K: jump to a section, open a case study,
-copy the email address, download the résumé. It renders through a portal to
+**A command menu** opens on ⌘K or Ctrl+K: jump to a section, open Klino, copy
+the email address, open the résumé. It renders through a portal to
 `document.body`, because the sticky nav carries `backdrop-filter`, which makes
-it a containing block for `position: fixed` descendants. Off a case study page,
-section jumps fall back to `/#hash` navigation.
+it a containing block for `position: fixed` descendants. Off the homepage, section
+jumps fall back to `/#hash` navigation.
 
 **The GitHub graph is deliberately small.** A contribution count cannot
 distinguish a typo fix from a system, so it is one line and a 7px texture strip,
@@ -222,7 +177,7 @@ fetch fails the section returns `null` rather than rendering an empty grid.
 from the start date, so the page never goes stale.
 
 **Mobile has its own information density**, not just responsive CSS: a real menu
-in place of a lone Email link, stacked project cards, smaller body copy, tighter
+in place of a lone Email link, smaller body copy, tighter
 sections and chip rows that wrap instead of squeezing.
 
 ## Structure
@@ -231,23 +186,20 @@ sections and chip rows that wrap instead of squeezing.
 app/
   layout.tsx           metadata, JSON-LD Person schema, the frame
   page.tsx             homepage composition
-  work/[slug]/page.tsx case studies (SSG from lib/work.ts)
   roadmap/page.tsx     private prep tracker, noindex
   globals.css          tokens, page components, utilities
 components/
-  Nav  Masthead  HeroArt  Experience  Work  Path
-  Toolkit  Contributions  Contact  Footer
-  ProjectVisual  Diagram  TechIcon  Rich
+  Nav  Masthead  Experience  Work
+  Toolkit  Contributions  Contact  Footer  Rich
   RoadmapBoard                          (client, localStorage)
   Reveal  ScrollProgress  CommandMenu     (client components, with Nav)
 lib/
-  work.ts         projects and their decision logs
+  work.ts         the three projects
+  site.ts         résumé path and email
   roadmap.ts      the prep plan behind /roadmap
   duration.ts     live role durations
-  icons.ts        generated brand marks
 public/
   Prasanna-Wagh-Fullstack-Engineer.pdf
-  work/           project screenshots (optional, see above)
 ```
 
 Everything is a React Server Component except `Nav`, `Reveal`, `ScrollProgress`,

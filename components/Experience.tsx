@@ -2,28 +2,25 @@ import { duration } from "@/lib/duration";
 import Reveal from "./Reveal";
 import Rich from "./Rich";
 
-/**
- * Newest first. Each role opens with one paragraph of context, what the
- * company does and where I sat in it, then the list of what I did, with the
- * figure in bold inside the sentence that says what it measures.
- */
+/** Newest first. Each figure is in bold inside the sentence that says what it measures. */
 const JOBS = [
   {
     start: "2025-07-01",
     end: undefined,
     date: "Jul 2025 to now",
     org: "Octogle Technologies",
-    title: "Full-stack engineer, technical lead",
-    place: "Pune, on site",
+    title: "Full-stack developer",
+    place: "Pune",
     current: true,
-    scope: ["Tour marketplace", "4 role portals", "3 engineers"],
-    intro:
-      "Octogle runs a booking marketplace for walking tours, boat trips and local activities across Spain and Europe. I took it from an empty repository to production, and lead the three engineers who build it with me.",
+    scope: ["Lead", "Team of 3", "AI features"],
+    intro: "I report to the CEO and guide three developers.",
     points: [
-      "Led the product from an empty repository to production, across **four role portals** for Customer, Guide, Tour Operator and Admin, all on one backend.",
-      "Replaced the third-party auth provider with a custom JWT and RBAC layer, cutting auth-related support issues by **roughly 60%**.",
-      "Put Redis caching and BullMQ queues in front of the booking and notification pipelines. Redundant database queries **down about 40%**, average page load **down about 30%**.",
-      "Built CI/CD on Docker and Railway, taking a release from hours of manual work to **under ten minutes**, for any engineer on the team.",
+      "Lead the build of a tour booking marketplace live in Spain and Europe, with **four portals** for operators, guides, customers and admins.",
+      "Built an AI help desk that sorts tickets, drafts replies and answers FAQs with RAG on pgvector, and checks live booking status through OpenAI tool calling. It now resolves **around 60%** of tickets without a person.",
+      "Built an AI tour import that turns a pasted link or text into a checked listing using OpenAI structured outputs. Setting up a tour went from about 20 minutes to **under 7**.",
+      "Replaced the hosted login with custom JWT auth and role-based access for **3 roles**, which cut login and access support requests.",
+      "Built a recruiter marketplace in React, Vite and TypeScript, with employer, recruiter, candidate and admin views, bidding, commissions and job matching.",
+      "Set up CI/CD with Docker and Railway. A release went from hours to **under 10 minutes**.",
     ],
   },
   {
@@ -31,16 +28,15 @@ const JOBS = [
     end: "2024-10-01",
     date: "Jul 2023 to Oct 2024",
     org: "Averta Strategy",
-    title: "Java full-stack engineer",
-    place: "Pune, on site",
+    title: "Java full-stack developer",
+    place: "Pune",
     scope: ["Healthcare", "Government", "Spring Boot"],
-    intro:
-      "Healthcare and public-sector software, where the rules arrive before the features. Spring Boot APIs and Angular front ends for a production healthcare platform, then a university platform for a government client.",
+    intro: "Spring Boot and Angular, for a healthcare app and a government university platform.",
     points: [
-      "Built and tuned Spring Boot REST APIs for a production healthcare platform, taking response time **down 40%** through query optimisation and indexing.",
-      "Secured endpoints with JWT authentication and role-based access control across several roles, in a **HIPAA-sensitive** environment.",
-      "Shipped responsive Angular and TypeScript components, cutting UI-related support tickets by **about 25%**.",
-      "Co-built a government university platform serving **10,000+ students**, with concurrent sessions and dynamic content delivery.",
+      "Tuned Spring Boot REST APIs for a production healthcare app, cutting response time by **40%** with better queries and indexes.",
+      "Secured endpoints with JWT and role-based access for several user roles, in a **HIPAA-sensitive** setting.",
+      "Built responsive Angular and TypeScript screens, which reduced UI support tickets.",
+      "Co-built a university platform used by **10,000+ students**, and automated its PDF reports and email and SMS notices, saving the team about **3 hours a week**.",
     ],
   },
 ];
@@ -53,10 +49,6 @@ export default function Experience() {
           <h2>
             Experience <span>newest first</span>
           </h2>
-          <p>
-            Two companies, two stacks. The pattern holds in both: give each kind of user the screen
-            they need, and keep one backend honest underneath it.
-          </p>
         </div>
       </Reveal>
 
@@ -89,22 +81,34 @@ export default function Experience() {
                   </div>
                   <p>{job.intro}</p>
                 </div>
-  
-                <div>
-                  <h4>What I did</h4>
-                  <ol className="steps">
-                    {job.points.map((p) => (
-                      <li key={p}>
-                        <Rich text={p} />
-                      </li>
-                    ))}
-                  </ol>
-                </div>
+
+                <ol className="steps">
+                  {job.points.map((p) => (
+                    <li key={p}>
+                      <Rich text={p} />
+                    </li>
+                  ))}
+                </ol>
               </article>
             </Reveal>
           </li>
         ))}
       </ol>
+
+      <Reveal>
+        <article className="side" id="education">
+          <span className="n">03</span>
+          <div>
+            <span className="mono">2018 to 2022</span>
+            <h3 className="mt-2">Before software</h3>
+            <p>
+              B.Tech in Mechanical Engineering, University of Mumbai, CGPA 7.77. Then a Full Stack
+              Java Development certification at Vibrantminds Technologies, which is how I got into
+              software.
+            </p>
+          </div>
+        </article>
+      </Reveal>
     </section>
   );
 }

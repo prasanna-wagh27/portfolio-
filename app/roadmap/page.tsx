@@ -8,8 +8,8 @@ import ScrollProgress from "@/components/ScrollProgress";
 import { GOAL } from "@/lib/roadmap";
 
 /**
- * A private working page. It is reachable from the footer and nowhere else:
- * not in the nav, not in the command menu, and not in search results.
+ * A private working page. Nothing links to it, not the nav, the footer or the
+ * command menu, and it is kept out of search results. Open it by URL.
  */
 export const metadata: Metadata = {
   title: "Roadmap · Prasanna Wagh",
@@ -48,7 +48,7 @@ export default function RoadmapPage() {
         <RoadmapBoard />
       </main>
 
-      <Footer roadmap={false} />
+      <Footer />
     </>
   );
 }
