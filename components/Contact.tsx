@@ -1,3 +1,4 @@
+import { EMAIL, RESUME } from "@/lib/site";
 import Reveal from "./Reveal";
 
 export default function Contact() {
@@ -6,9 +7,9 @@ export default function Contact() {
       <Reveal>
         <div className="sec-h">
           <h2>
-            Hiring? <span>Send me the brief.</span>
+            Hiring? <span>Say hello.</span>
           </h2>
-          <p>I reply the same day, and I will tell you honestly whether I am a fit.</p>
+          <p>Send me the role. I reply within a day.</p>
         </div>
       </Reveal>
 
@@ -19,36 +20,27 @@ export default function Contact() {
           </span>
           <div>
             <b>
-              Prasanna Wagh <span>Pune, hybrid</span>
+              Prasanna Wagh <span>Pune, on site or hybrid</span>
             </b>
             <p>
-              Send the job description to{" "}
-              <a className="link text-ink" href="mailto:prasannawagh146@gmail.com">
-                prasannawagh146@gmail.com
+              <a className="link text-ink" href={`mailto:${EMAIL}`}>
+                {EMAIL}
               </a>
-              , or call{" "}
+              {" · "}
               <a className="link text-ink" href="tel:+917798701635">
                 +91 77987 01635
               </a>
-              .
             </p>
           </div>
           <div className="ctas">
-            <a className="btn dark" href="mailto:prasannawagh146@gmail.com">
+            <a className="btn dark" href={`mailto:${EMAIL}`}>
               Email me
             </a>
-            <a className="btn" href="/Prasanna-Wagh-Fullstack-Engineer.pdf" download>
-              Résumé
+            <a className="btn" href={RESUME} target="_blank" rel="noopener">
+              Résumé (PDF)
             </a>
           </div>
         </div>
-      </Reveal>
-
-      <Reveal>
-        <p className="note-box">
-          <b>The details.</b> Based in Pune, Maharashtra, and open to on-site or hybrid work. I speak
-          English, Hindi and Marathi.
-        </p>
       </Reveal>
     </section>
   );

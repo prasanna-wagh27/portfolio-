@@ -1,6 +1,6 @@
-import Link from "next/link";
+import { EMAIL, RESUME } from "@/lib/site";
 
-export default function Footer({ roadmap = true }: { roadmap?: boolean }) {
+export default function Footer() {
   return (
     <footer className="foot">
       <p className="mono">Elsewhere</p>
@@ -11,14 +11,13 @@ export default function Footer({ roadmap = true }: { roadmap?: boolean }) {
         <a href="https://www.linkedin.com/in/prasanna-wagh27" target="_blank" rel="noopener">
           LinkedIn ↗
         </a>
-        <a href="https://sendkart.in" target="_blank" rel="noopener">
-          sendkart.in ↗
+        <a href="https://klino.in" target="_blank" rel="noopener">
+          klino.in ↗
         </a>
-        <a href="/Prasanna-Wagh-Fullstack-Engineer.pdf" download>
+        <a href={RESUME} target="_blank" rel="noopener">
           Résumé (PDF)
         </a>
-        <a href="mailto:prasannawagh146@gmail.com">Email</a>
-        {roadmap ? <Link href="/roadmap">Roadmap</Link> : null}
+        <a href={`mailto:${EMAIL}`}>Email</a>
       </div>
       <p className="small">
         © {new Date().getFullYear()} Prasanna Wagh · Pune, Maharashtra, India ·{" "}
