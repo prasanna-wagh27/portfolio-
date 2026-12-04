@@ -7,8 +7,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: "Prasanna Wagh · Full-Stack Engineer",
   description:
-    "Full-stack developer in Pune. I build web products end to end with React, Node.js, TypeScript and PostgreSQL, including the AI features.",
+    "Full-stack engineer based in Pune. I design schemas, build APIs and frontends, and ship to production.",
   keywords: [
+    "Full Stack Engineer",
     "Full Stack Developer",
     "React",
     "Next.js",
@@ -23,14 +24,14 @@ export const metadata: Metadata = {
     url: SITE,
     title: "Prasanna Wagh · Full-Stack Engineer",
     description:
-      "Full-stack developer in Pune. React, Node.js, TypeScript, PostgreSQL, and the AI features on top.",
+      "Full-stack engineer based in Pune. I design schemas, build APIs and frontends, and ship to production.",
     siteName: "Prasanna Wagh",
   },
   twitter: {
     card: "summary_large_image",
     title: "Prasanna Wagh · Full-Stack Engineer",
     description:
-      "Full-stack developer in Pune. React, Node.js, TypeScript, PostgreSQL, and the AI features on top.",
+      "Full-stack engineer based in Pune. I design schemas, build APIs and frontends, and ship to production.",
   },
   alternates: { canonical: SITE },
   robots: { index: true, follow: true },

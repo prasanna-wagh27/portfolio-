@@ -425,7 +425,6 @@
   }
   .job h3 { font-weight: 500; font-size: 30px; letter-spacing: -0.04em; line-height: 1.1; margin: 10px 0 6px; }
   .job .role { margin: 0; font-size: 15px; color: var(--color-body); }
-  .job .story { margin: 0 0 16px; font-size: 17px; line-height: 1.55; color: var(--color-ink); max-width: 52ch; letter-spacing: -0.01em; }
   .wins { margin: 0; padding: 0; list-style: none; }
   .wins li {
     position: relative;
@@ -447,11 +446,10 @@
   .wins b { color: var(--color-ink); font-weight: 600; }
 
   /* ---------- project cards ---------- */
-  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .projs { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
   .proj {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
     border: 1px solid var(--color-line);
     border-radius: 14px;
     overflow: hidden;
@@ -461,16 +459,22 @@
   }
   .proj:hover { border-color: var(--color-line-2); box-shadow: 0 14px 34px -18px rgba(0, 0, 0, 0.22); }
   .proj-art {
+    display: flex;
+    align-items: center;
     background: var(--color-tint) radial-gradient(#dcdcd8 1px, transparent 1.2px) 0 0 / 10px 10px;
-    border-bottom: 1px solid var(--color-line);
+    border-right: 1px solid var(--color-line);
     padding: 10px 6px;
   }
-  .proj-body { display: flex; flex-direction: column; flex: 1; padding: 18px 18px 16px; }
-  .proj-body .mono { display: flex; align-items: center; }
-  .proj h3 { font-weight: 500; font-size: 22px; letter-spacing: -0.03em; margin: 10px 0 8px; line-height: 1.15; }
-  .proj p { margin: 0 0 16px; font-size: 14.5px; line-height: 1.55; color: var(--color-body); }
-  .proj-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .proj-foot .stack { font-size: 12.5px; color: var(--color-muted); }
+  .proj-art > * { width: 100%; }
+  .proj-body { display: flex; flex-direction: column; padding: 24px 26px 22px; }
+  .proj-body > .mono { display: flex; align-items: center; }
+  .proj-body .sep { margin: 0 8px; color: var(--color-dim); }
+  .proj h3 { font-weight: 500; font-size: 26px; letter-spacing: -0.035em; margin: 10px 0 4px; line-height: 1.15; }
+  .proj .proj-meta { margin: 0 0 14px; font-size: 13.5px; color: var(--color-muted); }
+  .proj p { margin: 0 0 10px; font-size: 15px; line-height: 1.6; color: var(--color-body); max-width: 64ch; }
+  .proj-foot { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; }
+  .proj-foot .stack { font-size: 13px; line-height: 1.55; color: var(--color-muted); }
+  .proj-foot .stack b { font-weight: 500; color: var(--color-ink); margin-right: 4px; }
 
   /* ---------- education ---------- */
   .edu {
@@ -520,7 +524,9 @@
 
   /* ---------- responsive ---------- */
   @media (max-width: 1000px) {
-    .grid3 { grid-template-columns: 1fr; max-width: 560px; }
+    .proj { grid-template-columns: 1fr; }
+    .proj-art { border-right: 0; border-bottom: 1px solid var(--color-line); }
+    .proj-art > * { max-width: 420px; margin: 0 auto; }
     .edu { grid-template-columns: 1fr; }
   }
   @media (max-width: 700px) {
@@ -535,9 +541,10 @@
     .reach .ctas .btn { flex: 1; }
     .job { grid-template-columns: 1fr; gap: 14px; padding: 26px 0; }
     .job h3 { font-size: 26px; }
-    .job .story { font-size: 16px; }
     .wins li { font-size: 14.5px; }
-    .grid3 { max-width: none; }
+    .proj-body { padding: 18px 18px 18px; }
+    .proj h3 { font-size: 23px; }
+    .proj p { font-size: 14.5px; }
     .foot { margin: 24px 18px 0; }
   }
 }

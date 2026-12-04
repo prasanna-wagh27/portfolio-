@@ -7,7 +7,7 @@ export default function Masthead() {
       <div>
         <p className="mono eyebrow rise">
           <i />
-          full-stack developer · pune
+          full-stack engineer · pune
         </p>
 
         <h1 className="display rise" style={{ "--d": "40ms" } as React.CSSProperties}>
@@ -19,24 +19,20 @@ export default function Masthead() {
             <b />
           </span>{" "}
           <span className="dim">
-            I build the{" "}
             <span className="scrib">
-              whole thing
+              Full-stack engineer
               <Scribble />
-            </span>
-            , front to back.
+            </span>{" "}
+            based in Pune.
           </span>
         </h1>
 
         <div className="rise" style={{ "--d": "80ms" } as React.CSSProperties}>
-          <p className="lede">
-            I&apos;m a full-stack developer in Pune. I like owning a feature from the first table in
-            the database to the last pixel on the screen, and then sticking around to see whether
-            people actually use it.
-          </p>
+          <p className="lede">I design schemas, build APIs and frontends, and ship to production.</p>
           <p className="lede-2">
-            Mechanical engineer by degree, developer by choice. I mostly write React, Node.js,
-            TypeScript and PostgreSQL, and right now I&apos;m doing it at Octogle Technologies.
+            I currently build a live European tour booking marketplace at Octogle Technologies
+            alongside three engineers. Before that, I worked on healthcare and university platforms
+            in Java and Spring Boot.
           </p>
 
           <div className="ctas">
