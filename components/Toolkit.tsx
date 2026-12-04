@@ -30,7 +30,7 @@ export default function Toolkit({ children }: { children?: ReactNode }) {
       <Reveal>
         <div className="sec-h">
           <h2>
-            Stack <span>what I use</span>
+            Stack <span>what I reach for</span>
           </h2>
         </div>
       </Reveal>

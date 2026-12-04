@@ -1,4 +1,5 @@
-import { RESUME } from "@/lib/site";
+import { EMAIL, RESUME } from "@/lib/site";
+import { Scribble } from "./Doodles";
 
 export default function Masthead() {
   return (
@@ -17,23 +18,29 @@ export default function Masthead() {
             <b />
             <b />
           </span>{" "}
-          <span className="dim">builds web products, end to end.</span>
+          <span className="dim">
+            I build the{" "}
+            <span className="scrib">
+              whole thing
+              <Scribble />
+            </span>
+            , front to back.
+          </span>
         </h1>
 
         <div className="rise" style={{ "--d": "80ms" } as React.CSSProperties}>
           <p className="lede">
-            I work across the whole product, from the database to the screen, mostly in React,
-            Node.js, TypeScript and PostgreSQL. More and more of that work is the AI part: a help
-            desk that answers real customers, and an import tool that turns a pasted link into a
-            clean listing.
+            I&apos;m a full-stack developer in Pune. I like owning a feature from the first table in
+            the database to the last pixel on the screen, and then sticking around to see whether
+            people actually use it.
           </p>
           <p className="lede-2">
-            I studied mechanical engineering and have been writing software for a living since 2023.
-            Today I lead a team of three at Octogle Technologies in Pune.
+            Mechanical engineer by degree, developer by choice. I mostly write React, Node.js,
+            TypeScript and PostgreSQL, and right now I&apos;m doing it at Octogle Technologies.
           </p>
 
           <div className="ctas">
-            <a className="btn dark" href="mailto:prasannawagh146@gmail.com">
+            <a className="btn dark" href={`mailto:${EMAIL}`}>
               Email me
             </a>
             <a className="btn" href={RESUME} target="_blank" rel="noopener">

@@ -10,10 +10,9 @@ One page, kept short on purpose.
 
 ## Sections
 
-Hero, Experience (with education as the last row), Work, Stack (with the live
-GitHub line), Contact.
+Hero, Experience, Work, Education, Stack (with the live GitHub line), Contact.
 
-Old anchors (`#toolkit`, `#github`) are kept as aliases. The old case study
+Old anchors (`#toolkit`, `#github`, `#background`) are kept as aliases. The old case study
 pages at `/work/[slug]` were removed and redirect to `/#work`.
 
 ## Things this site deliberately does not do
@@ -142,17 +141,27 @@ the second half of each heading in weight 300 and the dim grey.
 
 - `.sel`, a word wrapped in a design-tool selection box with four handles, used
   once, on the name.
-- `.feat`, a two-column row for each job: big dim numeral, dates, title and
-  pills on the left, a `.steps` list numbered 01, 02, 03 on the right.
-- `.side`, a one-column row with a numeral, used for the projects and education.
+- `.job`, a two-column row per role: dates, company and title on the left, one
+  line of story and three wins on the right.
+- `.proj`, a project card with a line drawing on a dotted ground.
+- `.edu`, the education block: the gear-to-code drawing, then one card per
+  qualification.
 - `.reach`, the contact row with a monogram, a line of copy and two buttons.
 
-**Copy.** First person, plain, specific, short. Each role has one line of
-context, then a numbered list of what I did, with the figure in bold inside the
-sentence that explains it.
+**Line drawings** (`components/Doodles.tsx`) are hand-written SVG animated with
+CSS only, never SMIL, so the reduced-motion rule can stop all of them. Every
+path uses `pathLength="100"`, so dash lengths are percentages and nothing is
+measured in JS. A path draws itself in when its section scrolls into view
+(`.dw`). A single pink dot walks a dashed route on a loop (`.walker`, a 0.01
+dash with a round cap). The stamp card fills and empties (`.stamp`), and the
+gear turns (`.spin`). They are illustrations, not architecture diagrams.
 
-**Motion.** A 12px rise on scroll, a pulsing live dot and a two pixel progress
-bar. All of it stops under
+**Copy.** First person, plain and warm, the way you would say it out loud.
+Each role gets one line of story and three wins, each with its figure in bold.
+No jargon where a plain word works, and no more than three of anything.
+
+**Motion.** A 12px rise on scroll, the line drawings, a pulsing live dot and a
+two pixel progress bar. All of it stops under
 `prefers-reduced-motion: reduce`.
 
 The Tailwind token names from the previous design (`ink`, `body`, `muted`,
@@ -189,8 +198,8 @@ app/
   roadmap/page.tsx     private prep tracker, noindex
   globals.css          tokens, page components, utilities
 components/
-  Nav  Masthead  Experience  Work
-  Toolkit  Contributions  Contact  Footer  Rich
+  Nav  Masthead  Experience  Work  Education
+  Toolkit  Contributions  Contact  Footer  Rich  Doodles
   RoadmapBoard                          (client, localStorage)
   Reveal  ScrollProgress  CommandMenu     (client components, with Nav)
 lib/
