@@ -3,6 +3,7 @@ import ScrollProgress from "@/components/ScrollProgress";
 import Masthead from "@/components/Masthead";
 import Experience from "@/components/Experience";
 import Work from "@/components/Work";
+import Education from "@/components/Education";
 import Toolkit from "@/components/Toolkit";
 import Contributions from "@/components/Contributions";
 import Contact from "@/components/Contact";
@@ -23,6 +24,7 @@ export default function Page() {
         <Masthead />
         <Experience />
         <Work />
+        <Education />
         <Toolkit>
           <Contributions />
         </Toolkit>

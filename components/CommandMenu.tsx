@@ -32,7 +32,8 @@ export default function CommandMenu() {
   const items: Item[] = useMemo(
     () => [
       { label: "Work", hint: "Section", keywords: "projects marketplace built klino", run: () => go("#work") },
-      { label: "Experience", hint: "Section", keywords: "work jobs roles octogle averta education degree", run: () => go("#experience") },
+      { label: "Experience", hint: "Section", keywords: "work jobs roles octogle averta", run: () => go("#experience") },
+      { label: "Education", hint: "Section", keywords: "degree btech mechanical university certification", run: () => go("#education") },
       { label: "Stack", hint: "Section", keywords: "tech stack toolkit skills react node typescript github", run: () => go("#stack") },
       { label: "Contact", hint: "Section", keywords: "hire email phone call details", run: () => go("#contact") },
       {

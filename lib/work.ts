@@ -5,49 +5,46 @@
 
 export type Project = {
   slug: string;
-  n: string;
   name: string;
-  /** Who it was for, and my part in it. */
-  role: string;
-  period?: string;
+  /** Small label above the title. */
+  label: string;
   /** Set when the product is live, shown as a pulsing marker. */
-  liveNote?: string;
+  live?: boolean;
   link?: { href: string; label: string };
   summary: string;
   stack: string[];
+  art: "route" | "match" | "stamp";
 };
 
 export const PROJECTS: Project[] = [
   {
     slug: "tour-booking-marketplace",
-    n: "01",
     name: "Tour Booking Marketplace",
-    role: "Lead developer, Octogle Technologies",
-    period: "2025 to now",
-    liveNote: "Live in Spain and Europe",
+    label: "Octogle · live in Spain and Europe",
+    live: true,
     summary:
-      "Tour operators list tours and assign guides. Customers browse, book and get updates. Four portals share one API, and an AI assistant answers customers from the help docs and live booking data.",
-    stack: ["React", "Node.js", "TypeScript", "PostgreSQL", "Redis", "OpenAI"],
+      "Walking tours, boat trips and local activities. Operators list their tours, guides see their day, and travellers book in a few taps.",
+    stack: ["React", "Node.js", "PostgreSQL", "Redis", "OpenAI"],
+    art: "route",
   },
   {
     slug: "recruiter-marketplace",
-    n: "02",
     name: "Recruiter Marketplace",
-    role: "Developer, Octogle Technologies",
-    period: "2025",
+    label: "Octogle · client project",
     summary:
-      "Employers post jobs. Recruiters bid on them and refer candidates for a commission. I built the permissions, the job matching and the candidate pipeline across the four views.",
-    stack: ["React", "Vite", "TypeScript", "Node.js", "PostgreSQL"],
+      "Employers post jobs, recruiters bid to fill them, and they earn a commission when the hire goes through. I built the bidding, the commissions and the matching.",
+    stack: ["React", "Vite", "TypeScript", "Node.js"],
+    art: "match",
   },
   {
     slug: "klino",
-    n: "03",
     name: "Klino",
-    role: "My own product",
-    liveNote: "Live",
+    label: "My own product · live",
+    live: true,
     link: { href: "https://klino.in", label: "klino.in" },
     summary:
-      "Digital stamp cards for local shops and cafés. Guests join by scanning a QR code, with no app to install. Staff approve rewards from a queue, a fraud guard stops stamp farming, and guests can get a Google review drafted in English, Hindi or Hinglish.",
+      "Paper stamp cards, without the paper. Cafés and local shops use it to bring people back: scan a QR code, collect stamps, get the free coffee. No app to install.",
     stack: [],
+    art: "stamp",
   },
 ];

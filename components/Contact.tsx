@@ -7,9 +7,9 @@ export default function Contact() {
       <Reveal>
         <div className="sec-h">
           <h2>
-            Hiring? <span>Say hello.</span>
+            Got a role in mind? <span>Let&apos;s talk.</span>
           </h2>
-          <p>Send me the role. I reply within a day.</p>
+          <p>Email works best. I usually reply the same day.</p>
         </div>
       </Reveal>
 

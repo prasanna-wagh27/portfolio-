@@ -8,6 +8,7 @@ import CommandMenu from "./CommandMenu";
 const SECTIONS = [
   { hash: "#experience", label: "Experience" },
   { hash: "#work", label: "Work" },
+  { hash: "#education", label: "Education" },
   { hash: "#stack", label: "Stack" },
   { hash: "#contact", label: "Contact" },
 ];
